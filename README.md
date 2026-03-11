@@ -1,7 +1,7 @@
 ## *"Malka"* - Daniel Lemos 
 
 - Tech Manager | Software Engineer Manager | Senior Software Engineer
-- 14+ anos de foco em Desenvolvimento Backend com algumas aplicações envolvendo Frontend
+- 15+ anos de foco em Desenvolvimento Backend com algumas aplicações envolvendo Frontend
 - PHP | Golang | Python | NodeJS
 - Narrador de RPG no tempo livre, pai da Laura e do Dante em tempo integral
 
@@ -16,7 +16,7 @@
 [![Support Server](https://img.shields.io/badge/Discord-7289DA?style=for-the-badge&label=ComuniDice&logo=discord&logoColor=white)](https://discord.gg/NbDX2D7q3p)
 
 
-[![Anurag's github stats](https://github-readme-stats.vercel.app/api?username=danielmalka&theme=monokai&show_icons=true&count_private=true&locale=pt-BR)](https://github.com/danielmalka)[![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=danielmalka)](https://github.com/danielmalka)
+[![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=danielmalka)](https://github.com/danielmalka)
 
 ![image](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=61DAFB)
 ![image](https://img.shields.io/badge/PhpStorm-000000?style=for-the-badge&logo=phpstorm&logoColor=white)
