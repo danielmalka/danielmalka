@@ -3,46 +3,54 @@
 - Tech Manager | Software Engineer Manager | Senior Software Engineer
 - 15+ anos de foco em Desenvolvimento Backend com algumas aplicações envolvendo Frontend
 - PHP | Golang | Python | NodeJS
-- Narrador de RPG no tempo livre, pai da Laura e do Dante em tempo integral
+- Narrador de RPG no tempo livre, pai de 2 em tempo integral
 
 
 [![Picpay Badge](https://img.shields.io/badge/-Buy%20Me%20a%20Coffee-21C25E?style=flat-square&logo=picpay&logoColor=white&link=https://picpay.me/malka)](https://picpay.me/malka/)
 
 
 [![Website Badge](https://img.shields.io/badge/-Website-8B4513?style=flat-square&logo=xxxxxxx&logoColor=white&link=https://danlemos.com.br/)](https://danlemos.com.br/)
-[![E-mail Badge](https://img.shields.io/badge/-Email-0078D4?style=flat-square&logo=microsoft-outlook&logoColor=white&link=mailto:contato@arthurvasconcellos.com)](mailto:contatolemos@hotmail.com)
-[![Linkedin Badge](https://img.shields.io/badge/-Linkedin-0077B5?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/contatolemos/)](https://www.linkedin.com/in/contatolemos/)
-[![Facebook Badge](https://img.shields.io/badge/-Facebook-1877F2?style=flat-square&logo=Facebook&logoColor=white&link=https://www.facebook.com/contatolemos)](https://www.facebook.com/contatolemos)
-[![Support Server](https://img.shields.io/badge/Discord-7289DA?style=for-the-badge&label=ComuniDice&logo=discord&logoColor=white)](https://discord.gg/NbDX2D7q3p)
+[![E-mail Badge](https://img.shields.io/badge/-Email-0078D4?style=flat-square&logo=microsoft-outlook&logoColor=white&link=mailto:contato@danlemos.com.br)](mailto:contato@danlemos.com.br)
+[![Linkedin](https://img.shields.io/badge/-username-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/contatolemos)](https://www.linkedin.com/in/contatolemos)
+[![GitHub](https://img.shields.io/github/followers/danielmalka?label=follow&style=social)](https://github.com/danielmalka)
 
+![](https://komarev.com/ghpvc/?username=danielmalka&color=006bed)
 
-[![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=danielmalka)](https://github.com/danielmalka)
+### Minhas Skills
 
-![image](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=61DAFB)
-![image](https://img.shields.io/badge/PhpStorm-000000?style=for-the-badge&logo=phpstorm&logoColor=white)
-![image](https://img.shields.io/badge/VSCode-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white)
+**Aplicações e dados**
 
-![image](https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white)
-![image](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![image](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
+![PHP](https://img.shields.io/badge/-PHP-333333?style=flat&logo=PHP&logoColor=00599C)
+![Go](https://img.shields.io/badge/-Go-333333?style=flat&logo=go&logoColor=007396)
+![JavaScript](https://img.shields.io/badge/-JavaScript-333333?style=flat&logo=javascript)
+![Typescript](https://img.shields.io/badge/-Typescript-333333?style=flat&logo=typescript)
+![Python](https://img.shields.io/badge/-Python-333333?style=flat&logo=python&logoColor=1572B6)
+![Flutter](https://img.shields.io/badge/-Flutter-333333?style=flat&logo=Flutter)
+![React](https://img.shields.io/badge/-React-333333?style=flat&logo=react)
+![React Native](https://img.shields.io/badge/-React%20Native-333333?style=flat&logo=react)
+![MySQL](https://img.shields.io/badge/-MySQL-333333?style=flat&logo=mysql)
+![Postgres](https://img.shields.io/badge/PostgreSQL-333333?style=flat&logo=postgresql)
+![Mongo](https://img.shields.io/badge/MongoDB-333333?style=flat&logo=mongodb)
 
-![image](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![image](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
-![image](https://img.shields.io/badge/Lumen-E74430?style=for-the-badge&logo=lumen&logoColor=white)
+**Utilidades**
 
-![image](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+![Postman](https://img.shields.io/badge/-Postman-333333?style=flat&logo=postman)
+![Selenium](https://img.shields.io/badge/-Selenium-333333?style=flat&logo=selenium)
 
-![image](https://img.shields.io/badge/Javascript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![image](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)
-![image](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![image](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+**DevOps**
 
-![image](https://img.shields.io/badge/Kotlin-0095D5?style=for-the-badge&logo=Kotlin&logoColor=white)
-![image](https://img.shields.io/badge/Ionic-3880FF?style=for-the-badge&logo=ionic&logoColor=white)
-![image](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Git](https://img.shields.io/badge/-Git-333333?style=flat&logo=git)
+![GitHub](https://img.shields.io/badge/-GitHub-333333?style=flat&logo=github)
+![Bitbucket](https://img.shields.io/badge/-Bitbucket-333333?style=flat&logo=bitbucket)
+![Docker](https://img.shields.io/badge/-Docker-333333?style=flat&logo=docker)
+![Kubernates](https://img.shields.io/badge/-Kubernates-333333?style=flat&logo=kubernates)
 
-![image](https://img.shields.io/badge/Python-14354C?style=for-the-badge&logo=python&logoColor=white)
-![image](https://img.shields.io/badge/Spring-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
+**Ferramentas de desenvolvimento**
 
-![image](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![image](https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white)
+![Visual Studio Code](https://img.shields.io/badge/-Visual%20Studio%20Code-333333?style=flat&logo=visual-studio-code&logoColor=007ACC)
+![Antigravity](https://img.shields.io/badge/-Antigravity-333333?style=flat&logo=antigravity&logoColor=2C2255)
+![Cursor](https://img.shields.io/badge/-Cursor-333333?style=flat&logo=cursor&logoColor=2C2255)
+![Jira](https://img.shields.io/badge/-Jira-333333?style=flat&logo=jira&logoColor=007ACC)
+![Figma](https://img.shields.io/badge/-Figma-333333?style=flat&logo=figma&logoColor=007ACC)
+![Canva](https://img.shields.io/badge/-Canva-333333?style=flat&logo=canva&logoColor=007ACC)
+      
