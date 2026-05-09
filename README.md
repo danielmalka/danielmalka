@@ -32,6 +32,14 @@
 ![Postgres](https://img.shields.io/badge/PostgreSQL-333333?style=flat&logo=postgresql)
 ![Mongo](https://img.shields.io/badge/MongoDB-333333?style=flat&logo=mongodb)
 
+**Inteligência Artificial**
+
+![ChatGPT](https://img.shields.io/badge/-ChatGPT-333333?style=flat&logo=openai&logoColor=74AA9C)
+![Claude](https://img.shields.io/badge/-Claude-333333?style=flat&logo=claude&logoColor=D97757)
+![Gemini](https://img.shields.io/badge/-Gemini-333333?style=flat&logo=googlegemini&logoColor=8E75B2)
+![DeepSeek](https://img.shields.io/badge/-DeepSeek-333333?style=flat&logo=deepseek&logoColor=4D6BFF)
+![Grok](https://img.shields.io/badge/-Grok-333333?style=flat&logo=grok&logoColor=FFFFFF)
+
 **Utilidades**
 
 ![Postman](https://img.shields.io/badge/-Postman-333333?style=flat&logo=postman)
