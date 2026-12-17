@@ -31,11 +31,6 @@ type Day struct {
 	Weekday int    `json:"weekday"`
 }
 
-// Stats are the headline numbers of the stats panel.
-type Stats struct {
-	Repos, Stars, Followers, Contribs, PRs, Issues int
-}
-
 // Lang is one language and the bytes of code written in it.
 type Lang struct {
 	Name  string
@@ -48,7 +43,6 @@ const topLangs = 5
 // Profile is everything the generator needs from the API.
 type Profile struct {
 	Total        int
-	Stats        Stats
 	Langs        []Lang // top languages across public repos, by bytes
 	Weeks        [][]Day
 	ReleaseTag   string
@@ -59,10 +53,10 @@ type Profile struct {
 
 // repositories(first:100) is enough for this profile; shortcut: no pagination, add it past 100 public repos.
 const query = `query($login:String!,$from:DateTime!,$to:DateTime!){
-  user(login:$login){followers{totalCount}
-    repositories(privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false,first:100){totalCount nodes{stargazerCount
+  user(login:$login){
+    repositories(privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false,first:100){nodes{
       languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}
-    contributionsCollection(from:$from,to:$to){totalPullRequestContributions totalIssueContributions contributionCalendar{
+    contributionsCollection(from:$from,to:$to){contributionCalendar{
     totalContributions weeks{contributionDays{date contributionCount contributionLevel weekday}}}}}
   dh:repository(owner:$login,name:"dev-harness"){latestRelease{tagName publishedAt}}
   ag:repository(owner:$login,name:"agendador-go"){description primaryLanguage{name}}
@@ -71,13 +65,8 @@ const query = `query($login:String!,$from:DateTime!,$to:DateTime!){
 type response struct {
 	Data struct {
 		User *struct {
-			Followers struct {
-				Total int `json:"totalCount"`
-			} `json:"followers"`
 			Repos struct {
-				Total int `json:"totalCount"`
 				Nodes []struct {
-					Stars int `json:"stargazerCount"`
 					Langs struct {
 						Edges []struct {
 							Size int `json:"size"`
@@ -89,9 +78,7 @@ type response struct {
 				} `json:"nodes"`
 			} `json:"repositories"`
 			CC struct {
-				PRs    int `json:"totalPullRequestContributions"`
-				Issues int `json:"totalIssueContributions"`
-				Cal    struct {
+				Cal struct {
 					Total int `json:"totalContributions"`
 					Weeks []struct {
 						Days []Day `json:"contributionDays"`
@@ -167,11 +154,8 @@ func (c *Client) Fetch(ctx context.Context, login string, from, to time.Time) (*
 		p.Weeks = append(p.Weeks, w.Days)
 	}
 	u := r.Data.User
-	p.Stats = Stats{Repos: u.Repos.Total, Followers: u.Followers.Total, Contribs: u.CC.Cal.Total,
-		PRs: u.CC.PRs, Issues: u.CC.Issues}
 	bytesBy := map[string]int{}
 	for _, n := range u.Repos.Nodes {
-		p.Stats.Stars += n.Stars
 		for _, e := range n.Langs.Edges {
 			bytesBy[e.Node.Name] += e.Size
 		}

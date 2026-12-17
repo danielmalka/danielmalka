@@ -62,9 +62,9 @@ func TestIdempotent(t *testing.T) {
 	}
 }
 
-const statsAPIBody = `{"data":{"user":{"followers":{"totalCount":3},
- "repositories":{"totalCount":2,"nodes":[{"stargazerCount":4,"languages":{"edges":[{"size":100,"node":{"name":"Go"}}]}}]},
- "contributionsCollection":{"totalPullRequestContributions":1,"totalIssueContributions":2,"contributionCalendar":{"totalContributions":2,"weeks":[
+const statsAPIBody = `{"data":{"user":{
+ "repositories":{"nodes":[{"languages":{"edges":[{"size":100,"node":{"name":"Go"}}]}}]},
+ "contributionsCollection":{"contributionCalendar":{"totalContributions":2,"weeks":[
  {"contributionDays":[{"date":"2026-12-13","contributionCount":0,"contributionLevel":"NONE","weekday":0},
   {"date":"2026-12-14","contributionCount":2,"contributionLevel":"SECOND_QUARTILE","weekday":1}]}]}}},
  "dh":null,"ag":null}}`
@@ -73,7 +73,7 @@ func TestNewCardsIdempotent(t *testing.T) {
 	t.Setenv("GITHUB_TOKEN", "test-token")
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { io.WriteString(w, statsAPIBody) }))
 	defer srv.Close()
-	const only = "titles,buttons,stats,langs,heatmap-3d"
+	const only = "titles,buttons,langs,heatmap-3d"
 	a, b := opts(t, only, srv.URL), opts(t, only, srv.URL)
 	var out bytes.Buffer
 	for _, o := range []options{a, a, b} {
@@ -82,13 +82,13 @@ func TestNewCardsIdempotent(t *testing.T) {
 		}
 	}
 	ra, rb := readAll(t, a.out), readAll(t, b.out)
-	for _, f := range []string{"title-sobre.svg", "title-contato.svg", "btn-curriculo.svg", "stats.svg", "langs.svg", "heatmap-3d.svg"} {
+	for _, f := range []string{"title-sobre.svg", "title-contato.svg", "btn-curriculo.svg", "langs.svg", "heatmap-3d.svg"} {
 		if ra[f] == "" || ra[f] != rb[f] {
 			t.Errorf("%s missing or differs between runs", f)
 		}
 	}
-	if len(ra) != 8+4+3 {
-		t.Errorf("want 15 svgs, got %d", len(ra))
+	if len(ra) != 8+4+2 {
+		t.Errorf("want 14 svgs, got %d", len(ra))
 	}
 }
 

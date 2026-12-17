@@ -1,4 +1,4 @@
-<!-- Hand-written Markdown. Generated: profile/{header,btn-*,title-*,opensource-*,stats,langs,heatmap,heatmap-3d}.svg (edit profile/content.yaml) and the POSTS block below. Run: cd gen && go run . -->
+<!-- Hand-written Markdown. Generated: profile/{header,btn-*,title-*,opensource-*,langs,heatmap,heatmap-3d}.svg (edit profile/content.yaml) and the POSTS block below. Run: cd gen && go run . -->
 <p align="center">
   <img src="profile/header.svg" alt="Daniel Lemos &quot;Malka&quot; · Staff Software Engineer. Liderança técnica hands-on · sistemas de missão crítica · IA com evidência" width="100%">
 </p>
@@ -59,8 +59,6 @@ Engenheiro de software há 15 anos, a maior parte em sistemas de missão crític
 <kbd>Git</kbd> <kbd>GitHub Actions</kbd> <kbd>WSL</kbd> <kbd>Claude Code</kbd>
 
 ## <img src="profile/title-atividade.svg" alt="07 / Atividade" width="100%">
-
-<img src="profile/stats.svg" alt="Estatísticas do GitHub: repositórios públicos, estrelas, seguidores, contribuições, pull requests e issues" width="100%">
 
 <img src="profile/langs.svg" alt="Linguagens mais usadas nos repositórios públicos" width="100%">
 

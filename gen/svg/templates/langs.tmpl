@@ -1,8 +1,3 @@
-{{define "stats"}}{{template "open" .}}{{template "card" .}}
-{{range .Tiles}}<rect x="{{.X}}" y="{{.Y}}" width="{{$.TW}}" height="{{$.TH}}" rx="{{$.C.RadiusChip}}" fill="{{$.C.VoidSoft}}"/>
-<text x="{{add .X 24}}" y="{{add .Y 58}}" class="m" font-size="40" fill="{{$.C.Accent}}">{{.Value}}</text>
-<text x="{{add .X 24}}" y="{{add .Y 88}}" class="b" font-size="20" fill="{{$.C.Muted}}">{{esc .Label}}</text>
-{{end}}{{template "close"}}{{end}}
 {{define "langs"}}{{template "open" .}}{{template "card" .}}
 <clipPath id="bar"><rect x="{{.BX}}" y="72" width="{{.BW}}" height="32" rx="8"/></clipPath>
 <text x="48" y="48" class="b" font-size="20" fill="{{.C.Muted}}">Linguagens mais usadas nos repositórios públicos, por bytes</text>

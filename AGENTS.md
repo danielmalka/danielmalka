@@ -20,8 +20,8 @@ Este repositório é só o README de perfil e o gerador dos cartões. Plano: `pl
 
 - Código, comentários e docstrings em inglês; conteúdo do perfil em pt-BR.
 - Só stdlib + `gopkg.in/yaml.v3`. Saída dos SVGs determinística (sem timestamps).
-- O texto corrido do perfil (sobre, como decido, liderança, stack, contato) é Markdown escrito à mão no `README.md`; não é gerado. `profile/content.yaml` alimenta só o header e os cartões open source. Botões (`btn-*`) e títulos de seção (`title-*`) são SVG próprios no `README`, sem shields.io; stats e langs vêm do GraphQL (`-only=titles,buttons,stats,langs,heatmap-3d`). Pendência do dono aparece como `TODO(malka): ...`; não inventar conteúdo.
-- `profile/{header,btn-*,title-*,opensource-devharness,opensource-agendador,stats,langs,heatmap,heatmap-3d}.svg` e o bloco entre `<!-- POSTS:START -->` e `<!-- POSTS:END -->` são gerados: não editar à mão.
+- O texto corrido do perfil (sobre, como decido, liderança, stack, contato) é Markdown escrito à mão no `README.md`; não é gerado. `profile/content.yaml` alimenta só o header e os cartões open source. Botões (`btn-*`) e títulos de seção (`title-*`) são SVG próprios no `README`, sem shields.io; langs e heatmaps vêm do GraphQL (`-only=titles,buttons,langs,heatmap-3d`). Pendência do dono aparece como `TODO(malka): ...`; não inventar conteúdo.
+- `profile/{header,btn-*,title-*,opensource-devharness,opensource-agendador,langs,heatmap,heatmap-3d}.svg` e o bloco entre `<!-- POSTS:START -->` e `<!-- POSTS:END -->` são gerados: não editar à mão.
 - SVGs: nenhum texto abaixo de 20px no viewBox de 1200 e cada SVG embute só as fontes que usa (testes em `gen/svg`).
 - Verificar: `cd gen && gofmt -l . && go vet ./... && go test ./...` (`go test ./svg -update` regenera os golden).
 - `GITHUB_TOKEN` só pelo ambiente; nunca em código, log ou arquivo.

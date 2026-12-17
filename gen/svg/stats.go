@@ -9,40 +9,6 @@ import (
 	"github.com/danielmalka/danielmalka/gen/theme"
 )
 
-// ptInt formats n with pt-BR thousands separators (1.234).
-func ptInt(n int) string {
-	s := strconv.Itoa(n)
-	for i := len(s) - 3; i > 0 && s[i-1] != '-'; i -= 3 {
-		s = s[:i] + "." + s[i:]
-	}
-	return s
-}
-
-// Stats renders the metric tiles: 3 columns x 2 rows.
-func Stats(s github.Stats) ([]byte, error) {
-	type tile struct {
-		X, Y         int
-		Value, Label string
-	}
-	items := []struct {
-		v int
-		l string
-	}{
-		{s.Repos, "Repositórios públicos"}, {s.Stars, "Estrelas recebidas"}, {s.Followers, "Seguidores"},
-		{s.Contribs, "Contribuições (12 meses)"}, {s.PRs, "Pull requests (12 meses)"}, {s.Issues, "Issues (12 meses)"},
-	}
-	const tw, th, gap, pad = 352, 104, 24, 48
-	var tiles []tile
-	for i, it := range items {
-		tiles = append(tiles, tile{pad + i%3*(tw+gap), 32 + i/3*(th+16), ptInt(it.v), it.l})
-	}
-	return render("stats", struct {
-		Base
-		Tiles  []tile
-		TW, TH int
-	}{newBase(width, 32+2*th+16+32, "Estatísticas do GitHub"), tiles, tw, th})
-}
-
 // Langs renders the stacked language bar and its legend. Shares are of the
 // top languages shown, so the bar is always full.
 func Langs(ls []github.Lang) ([]byte, error) {

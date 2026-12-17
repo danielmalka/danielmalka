@@ -35,7 +35,6 @@ func fixtureWeeks() [][]github.Day {
 }
 
 var (
-	fixtureStats = github.Stats{Repos: 12, Stars: 1234, Followers: 56, Contribs: 2345, PRs: 78, Issues: 9}
 	fixtureLangs = []github.Lang{{Name: "Go", Bytes: 620000}, {Name: "PHP", Bytes: 240000}, {Name: "Python", Bytes: 80000}, {Name: "Shell", Bytes: 40000}, {Name: "SQL", Bytes: 20000}}
 )
 
@@ -56,7 +55,6 @@ func fixtureCards(t *testing.T) map[string]func() ([]byte, error) {
 		"agendador-nolang": func() ([]byte, error) { return Agendador(c, "", "") },
 		"heatmap":          func() ([]byte, error) { return Heatmap(fixtureWeeks(), 1234) },
 		"heatmap-3d":       func() ([]byte, error) { return Heatmap3D(fixtureWeeks(), 1234) },
-		"stats":            func() ([]byte, error) { return Stats(fixtureStats) },
 		"langs":            func() ([]byte, error) { return Langs(fixtureLangs) },
 		"title-sobre":      func() ([]byte, error) { return Title(Sections[0]) },
 		"title-contato":    func() ([]byte, error) { return Title(Sections[7]) },
@@ -170,10 +168,7 @@ func TestAllSectionsAndButtons(t *testing.T) {
 	}
 }
 
-func TestStatsFormatAndLangsEdge(t *testing.T) {
-	if ptInt(1234567) != "1.234.567" || ptInt(12) != "12" || ptInt(0) != "0" || ptInt(1000) != "1.000" {
-		t.Error("ptInt")
-	}
+func TestLangsAndHeatmapEdge(t *testing.T) {
 	if _, err := Langs(nil); err == nil {
 		t.Error("empty langs must fail so the previous SVG is kept")
 	}

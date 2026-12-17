@@ -1,4 +1,4 @@
-// Command gen builds the profile SVGs (header, titles, buttons, open source, stats, langs, heatmaps) and the README posts block.
+// Command gen builds the profile SVGs (header, titles, buttons, open source, langs, heatmaps) and the README posts block.
 // The README prose is hand-written Markdown, not generated.
 package main
 
@@ -21,7 +21,7 @@ import (
 
 const login = "danielmalka"
 
-var allCards = []string{"header", "titles", "buttons", "opensource", "stats", "langs", "heatmap", "heatmap-3d", "posts"}
+var allCards = []string{"header", "titles", "buttons", "opensource", "langs", "heatmap", "heatmap-3d", "posts"}
 
 type options struct {
 	only, content, out, readme, apiURL, feedURL string
@@ -137,15 +137,13 @@ func buildCard(name string, c svg.Content, profile func() (*github.Profile, erro
 			}
 		}
 		return files, nil
-	case "stats", "langs", "heatmap-3d":
+	case "langs", "heatmap-3d":
 		p, err := profile()
 		if err != nil {
 			return nil, err
 		}
 		var b []byte
 		switch name {
-		case "stats":
-			b, err = svg.Stats(p.Stats)
 		case "langs":
 			b, err = svg.Langs(p.Langs)
 		default:
