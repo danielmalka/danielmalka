@@ -1,15 +1,10 @@
-# Manual texts for the profile cards (pt-BR). Generated output lives next to this file.
+# Manual texts for the generated SVG cards (header and open source), pt-BR.
+# The README prose (about, decisions, leadership, stack, contact) is hand-written Markdown, not read from here.
 # Anything starting with "TODO(malka)" is an unanswered owner decision and is rendered as a placeholder.
 
 header:
-  title: 'Daniel Lemos · "Malka" — Staff Software Engineer'
-  tagline: "15 anos em backend de pagamentos · Go · liderança"
-
-about: >-
-  Passei os últimos 15 anos construindo backend de pagamentos: PIX, TED e cashback,
-  onde cada centavo precisa fechar. Escrevo Go no dia a dia e mantenho ferramentas
-  abertas para o meu próprio fluxo de trabalho. Hoje o meu foco é crescer para gestão,
-  multiplicando o que sei no time.
+  title: 'Daniel Lemos "Malka" · Staff Software Engineer'
+  tagline: "Liderança técnica hands-on · sistemas de missão crítica · IA com evidência"
 
 devharness:
   problem: >-
@@ -19,35 +14,7 @@ devharness:
   usage: "/dh:auto  # planeja, constrói, verifica e revisa uma fatia"
 
 agendador:
-  description: "Agendador de jobs em Go: um binário lê um YAML e roda cada job pela expressão cron, sem shell, com API e tela web locais."
+  description: "Agendador de tarefas em Go: um binário, jobs em YAML com cron, sem shell e sem banco, com API e tela locais."
 
-stack: [Go, PHP, Postgres, Docker, Kubernetes]
-
-contact:
-  - title: "Gestão / EM"
-    hint: "Conversar sobre liderança de engenharia (LinkedIn)."
-  - title: "Mentoria"
-    hint: "Carreira e backend em Go (e-mail)."
-  - title: "Palestras"
-    hint: "Convites para eventos e comunidades (e-mail)."
-
-# Sources: posts on danlemos.com.br (links in README section 02).
-decide:
-  - title: "Arquitetura: padrão primeiro"
-    line: "Sistemas de alta escala repetem uns 8 padrões; decido pelo gargalo, não pela moda."
-  - title: "Pessoas: alinhar em voz alta"
-    line: "Se os dois saem aliviados do 1:1 e a sprint mostra o descompasso, faltou alinhamento."
-  - title: "IA: quem assina o commit é você"
-    line: "Com agentes, a fila de review vira o gargalo: worktree, revisor fresco e política escrita."
-
-leadership:
-  - "Meço o time em três camadas: valor para o negócio, entrega (DORA) e saúde das pessoas."
-  - "Removo atrito e traduzo Produto e técnica nos dois sentidos; balizo a arquitetura sem ditar código."
-  - "Formo gente (Sensei Golang, Dojo, onboarding) para o time andar sem mim no caminho crítico."
-
-# Links (used by the README, kept here as the single list):
-#   LinkedIn: https://www.linkedin.com/in/contatolemos
-#   Site:     https://danlemos.com.br/
-#   E-mail:   contato@danlemos.com.br
 # Left out on purpose, pending the owner's answer: PicPay "Buy me a coffee" badge
 #   (https://picpay.me/malka). It does not fit an engineering-management audience.

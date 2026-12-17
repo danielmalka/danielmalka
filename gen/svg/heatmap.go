@@ -27,7 +27,7 @@ func Heatmap(weeks [][]github.Day, total int) ([]byte, error) {
 		"THIRD_QUARTILE": mix(p.Primary, p.Accent, .5), "FOURTH_QUARTILE": p.Accent,
 	}
 	ramp := []string{levels["NONE"], levels["FIRST_QUARTILE"], levels["SECOND_QUARTILE"], levels["THIRD_QUARTILE"], levels["FOURTH_QUARTILE"]}
-	const x0, y0, step, cell = 72, 100, 19, 16
+	const x0, y0, step, cell = 92, 112, 20, 17
 	type c struct {
 		X, Y int
 		Fill string
@@ -44,7 +44,7 @@ func Heatmap(weeks [][]github.Day, total int) ([]byte, error) {
 			continue
 		}
 		if m := mustMonth(w[0].Date); m != lastMonth && wi-lastLabel >= 3 {
-			ml = append(ml, label{x0 + wi*step, 88, months[m-1]})
+			ml = append(ml, label{x0 + wi*step, y0 - 12, months[m-1]})
 			lastLabel = wi
 			lastMonth = m
 		}
@@ -56,7 +56,7 @@ func Heatmap(weeks [][]github.Day, total int) ([]byte, error) {
 			cells = append(cells, c{x0 + wi*step, y0 + d.Weekday*step, fill})
 		}
 	}
-	dl := []label{{x0 - 12, y0 + 1*step + 12, "seg"}, {x0 - 12, y0 + 3*step + 12, "qua"}, {x0 - 12, y0 + 5*step + 12, "sex"}}
+	dl := []label{{x0 - 10, y0 + 1*step + 16, "seg"}, {x0 - 10, y0 + 3*step + 16, "qua"}, {x0 - 10, y0 + 5*step + 16, "sex"}}
 	alt := strconv.Itoa(total) + " contribuições no último ano"
 	return render("heatmap", struct {
 		Base
@@ -67,7 +67,7 @@ func Heatmap(weeks [][]github.Day, total int) ([]byte, error) {
 		Ramp    []string
 		LegendX int
 		Cell    int
-	}{newBase(width, 290, alt, "bm"), total, cells, ml, dl, ramp, width - 72 - 5*step - 90, cell})
+	}{newBase(width, 324, alt), total, cells, ml, dl, ramp, width - 48 - 48 - 118, cell})
 }
 
 func mustMonth(date string) int {

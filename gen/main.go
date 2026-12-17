@@ -1,4 +1,5 @@
-// Command gen builds the GitHub profile cards and the README posts block.
+// Command gen builds the header, open source and heatmap SVGs and the README posts block.
+// The README prose is hand-written Markdown, not generated.
 package main
 
 import (
@@ -20,7 +21,7 @@ import (
 
 const login = "danielmalka"
 
-var allCards = []string{"header", "about", "opensource", "stack", "contact", "leadership", "decide", "heatmap", "posts"}
+var allCards = []string{"header", "opensource", "heatmap", "posts"}
 
 type options struct {
 	only, content, out, readme, apiURL, feedURL string
@@ -115,21 +116,6 @@ func buildCard(name string, c svg.Content, profile func() (*github.Profile, erro
 	case "header":
 		b, err := svg.Header(c)
 		return out("header.svg", b, err)
-	case "about":
-		b, err := svg.About(c)
-		return out("about.svg", b, err)
-	case "stack":
-		b, err := svg.Stack(c)
-		return out("stack.svg", b, err)
-	case "contact":
-		b, err := svg.Contact(c)
-		return out("contact.svg", b, err)
-	case "leadership":
-		b, err := svg.Leadership(c)
-		return out("leadership.svg", b, err)
-	case "decide":
-		b, err := svg.Decide(c)
-		return out("decide.svg", b, err)
 	case "heatmap":
 		p, err := profile()
 		if err != nil {

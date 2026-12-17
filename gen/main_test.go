@@ -39,7 +39,7 @@ func TestIdempotent(t *testing.T) {
 	t.Setenv("GITHUB_TOKEN", "test-token")
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { io.WriteString(w, apiBody) }))
 	defer srv.Close()
-	const only = "header,about,opensource,stack,contact,leadership,decide,heatmap"
+	const only = "header,opensource,heatmap"
 	a, b := opts(t, only, srv.URL), opts(t, only, srv.URL)
 	var out bytes.Buffer
 	if code := build(a, &out, &out); code != 0 {
@@ -52,8 +52,8 @@ func TestIdempotent(t *testing.T) {
 		t.Fatalf("third run exit %d", code)
 	}
 	ra, rb := readAll(t, a.out), readAll(t, b.out)
-	if len(ra) != 9 {
-		t.Fatalf("want 9 svgs, got %d", len(ra))
+	if len(ra) != 4 {
+		t.Fatalf("want 4 svgs, got %d", len(ra))
 	}
 	for name, v := range ra {
 		if rb[name] != v {

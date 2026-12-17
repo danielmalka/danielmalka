@@ -1,5 +1,0 @@
-{{define "tiles"}}{{template "open" .}}
-{{range .Tiles}}<rect x="{{add .X 1}}" y="0.5" width="{{sub .W 1}}" height="{{sub $.H 1}}" rx="{{$.C.RadiusCard}}" fill="{{$.Fill}}" stroke="{{$.Stroke}}" stroke-opacity="{{$.StrokeOp}}"{{if .Todo}} stroke-dasharray="6 6"{{end}}/>
-{{if .Title}}<text x="{{add .X 24}}" y="{{$.TitleY}}" class="t" font-size="{{$.TitleSize}}" fill="{{$.TitleFill}}">{{esc .Title}}</text>{{end}}
-{{range .Lines}}<text x="{{.X}}" y="{{.Y}}" class="b" font-size="{{$.BodySize}}" fill="{{$.BodyFill}}">{{esc .Text}}</text>
-{{end}}{{end}}{{template "close"}}{{end}}

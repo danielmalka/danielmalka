@@ -1,15 +1,15 @@
 {{define "devharness"}}{{template "open" .}}{{template "card" .}}
 <text x="48" y="68" class="t" font-size="34" fill="{{.C.Text}}">dev-harness</text>
-{{if .Release}}<rect x="{{.ChipX}}" y="40" width="{{.ChipW}}" height="34" rx="{{.C.RadiusChip}}" fill="{{.C.Ok}}" fill-opacity=".10" stroke="{{.C.Ok}}" stroke-opacity=".4"/>
-<text x="{{add .ChipX 16}}" y="62" class="m" font-size="15" fill="{{.C.Ok}}">{{esc .Release}}</text>{{end}}
-{{range .Lines}}<text x="48" y="{{.Y}}" class="b" font-size="18" fill="{{$.C.Muted}}">{{esc .Text}}</text>
-{{end}}<rect x="48" y="{{.CodeY}}" width="{{sub .W 96}}" height="44" rx="{{.C.RadiusChip}}" fill="{{.C.VoidSoft}}" stroke="{{.C.BorderHex}}" stroke-opacity="{{.C.BorderAlpha}}"/>
-<text x="68" y="{{add .CodeY 28}}" class="m" font-size="15" fill="{{.C.Accent}}">{{esc .Usage}}</text>
+{{if .Release}}<rect x="{{.ChipX}}" y="36" width="{{.ChipW}}" height="40" rx="{{.C.RadiusChip}}" fill="{{.C.Ok}}" fill-opacity=".10" stroke="{{.C.Ok}}" stroke-opacity=".4"/>
+<text x="{{add .ChipX 16}}" y="63" class="m" font-size="20" fill="{{.C.Ok}}">{{esc .Release}}</text>{{end}}
+{{range .Lines}}<text x="48" y="{{.Y}}" class="b" font-size="20" fill="{{$.C.Muted}}">{{esc .Text}}</text>
+{{end}}<rect x="48" y="{{.CodeY}}" width="{{sub .W 96}}" height="48" rx="{{.C.RadiusChip}}" fill="{{.C.VoidSoft}}" stroke="{{.C.BorderHex}}" stroke-opacity="{{.C.BorderAlpha}}"/>
+<text x="68" y="{{add .CodeY 32}}" class="m" font-size="20" fill="{{.C.Accent}}">{{esc .Usage}}</text>
 {{template "close"}}{{end}}
 {{define "agendador"}}{{template "open" .}}{{template "card" .}}
 {{if .Placeholder}}<rect x="1.5" y="1.5" width="{{sub .W 3}}" height="{{sub .H 3}}" rx="{{.C.RadiusCard}}" fill="none" stroke="{{.C.Muted}}" stroke-opacity=".5" stroke-dasharray="6 6"/>{{end}}
 <text x="48" y="64" class="t" font-size="26" fill="{{.C.Text}}">agendador-go</text>
-{{if .Lang}}<rect x="{{.ChipX}}" y="40" width="{{.ChipW}}" height="30" rx="{{.C.RadiusChip}}" fill="{{.C.VoidSoft}}"/>
-<text x="{{add .ChipX 16}}" y="60" class="m" font-size="14" fill="{{.C.Accent}}">{{esc .Lang}}</text>{{end}}
-{{range .Lines}}<text x="48" y="{{.Y}}" class="b" font-size="17" fill="{{$.C.Muted}}">{{esc .Text}}</text>
+{{if .Lang}}<rect x="{{.ChipX}}" y="36" width="{{.ChipW}}" height="38" rx="{{.C.RadiusChip}}" fill="{{.C.VoidSoft}}"/>
+<text x="{{add .ChipX 16}}" y="64" class="m" font-size="20" fill="{{.C.Accent}}">{{esc .Lang}}</text>{{end}}
+{{range .Lines}}<text x="48" y="{{.Y}}" class="b" font-size="20" fill="{{$.C.Muted}}">{{esc .Text}}</text>
 {{end}}{{template "close"}}{{end}}

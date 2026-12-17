@@ -19,19 +19,23 @@ var assets embed.FS
 
 // Font keys used by templates as CSS classes: t=title, b=body, m=mono.
 var fontFiles = []struct {
-	key, family, file string
-	weight            int
+	key, family, fallback, file string
+	weight                      int
 }{
-	{"t", "Outfit", "fonts/outfit-600.woff2", 600},
-	{"b", "Plus Jakarta Sans", "fonts/jakarta-400.woff2", 400},
-	{"m", "JetBrains Mono", "fonts/jbmono-500.woff2", 500},
+	{"t", "Outfit", "system-ui,sans-serif", "fonts/outfit-600.woff2", 600},
+	{"b", "Plus Jakarta Sans", "system-ui,sans-serif", "fonts/jakarta-400.woff2", 400},
+	{"m", "JetBrains Mono", "ui-monospace,monospace", "fonts/jbmono-500.woff2", 500},
 }
 
-// fontCSS embeds only the requested fonts (GitHub cannot load external fonts).
-func fontCSS(keys string) string {
+// fontsPlaceholder marks where render injects the fonts the body actually uses.
+const fontsPlaceholder = "/*FONTS*/"
+
+// fontCSS embeds only the fonts whose class="<key>" appears in body
+// (GitHub cannot load external fonts, and each one costs ~15-30 KB).
+func fontCSS(body []byte) string {
 	var b strings.Builder
 	for _, f := range fontFiles {
-		if !strings.Contains(keys, f.key) {
+		if !bytes.Contains(body, []byte(`class="`+f.key+`"`)) {
 			continue
 		}
 		raw, err := assets.ReadFile(f.file)
@@ -40,20 +44,20 @@ func fontCSS(keys string) string {
 		}
 		fmt.Fprintf(&b, "@font-face{font-family:'%s';font-weight:%d;src:url(data:font/woff2;base64,%s) format('woff2')}",
 			f.family, f.weight, base64.StdEncoding.EncodeToString(raw))
+		fmt.Fprintf(&b, ".%s{font-family:'%s',%s;font-weight:%d}\n", f.key, f.family, f.fallback, f.weight)
 	}
 	return b.String()
 }
 
 // Base is embedded by every view and drives the shared <svg> header.
 type Base struct {
-	W, H    int
-	Alt     string
-	FontCSS string
-	C       theme.Palette
+	W, H int
+	Alt  string
+	C    theme.Palette
 }
 
-func newBase(w, h int, alt, fonts string) Base {
-	return Base{W: w, H: h, Alt: alt, FontCSS: fontCSS(fonts), C: theme.P}
+func newBase(w, h int, alt string) Base {
+	return Base{W: w, H: h, Alt: alt, C: theme.P}
 }
 
 // Line is one wrapped text line with its baseline.
@@ -111,7 +115,8 @@ func render(name string, data any) ([]byte, error) {
 	if err := tmpl.ExecuteTemplate(&b, name, data); err != nil {
 		return nil, fmt.Errorf("svg %s: %w", name, err)
 	}
-	return b.Bytes(), nil
+	out := b.Bytes()
+	return bytes.Replace(out, []byte(fontsPlaceholder), []byte(fontCSS(out)), 1), nil
 }
 
 // chipWidth estimates a chip width at size px; pct is the average glyph width in % of size.
