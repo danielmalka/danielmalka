@@ -1,0 +1,17 @@
+# Manual texts for the profile cards (pt-BR). Generated output lives next to this file.
+# Anything starting with "TODO(malka)" is an unanswered owner decision and is rendered as a placeholder.
+
+header:
+  title: 'Daniel Lemos "Malka" · Staff Software Engineer'
+  tagline: "Liderança técnica hands-on · sistemas de missão crítica · IA com evidência"
+
+devharness:
+  problem: >-
+    Agentes de código sem trilho produzem mudanças difíceis de revisar. O dev-harness organiza
+    o trabalho em papéis (planejar, construir, verificar, revisar) e só deixa uma fatia seguir
+    com evidência de que foi testada.
+  usage: "/dh:auto  # planeja, constrói, verifica e revisa uma fatia"
+
+agendador:
+  # GitHub has no description for agendador-go; replace this when the owner answers.
+  description: "TODO(malka): descrever o agendador-go em uma frase (o repositório não tem descrição no GitHub)."

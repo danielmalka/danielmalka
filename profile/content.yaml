@@ -1,0 +1,20 @@
+# Manual texts for the generated SVG cards (header and open source), pt-BR.
+# The README prose (about, decisions, leadership, stack, contact) is hand-written Markdown, not read from here.
+# Anything starting with "TODO(malka)" is an unanswered owner decision and is rendered as a placeholder.
+
+header:
+  title: 'Daniel Lemos "Malka" · Staff Software Engineer'
+  tagline: "Liderança técnica hands-on · sistemas de missão crítica · IA com evidência"
+
+devharness:
+  problem: >-
+    Kit de desenvolvimento assistido por IA para o Claude Code: coordenador, agentes especialistas,
+    skills e fluxo de PRD e tickets, com gates de revisão e um painel local. Cada fatia só avança
+    com evidência de que foi verificada.
+  usage: "/dh:auto  # planeja, constrói, verifica e revisa uma fatia"
+
+agendador:
+  description: "Agendador de tarefas em Go: um binário, jobs em YAML com cron, sem shell e sem banco, com API e tela locais."
+
+# Left out on purpose, pending the owner's answer: PicPay "Buy me a coffee" badge
+#   (https://picpay.me/malka). It does not fit an engineering-management audience.

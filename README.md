@@ -1,64 +1,58 @@
-## *"Malka"* - Daniel Lemos 
+<!-- Hand-written Markdown. Generated: profile/{header,opensource-*,heatmap}.svg (edit profile/content.yaml) and the POSTS block below. Run: cd gen && go run . -->
+<p align="center">
+  <img src="profile/header.svg" alt="Daniel Lemos &quot;Malka&quot; · Staff Software Engineer. Liderança técnica hands-on · sistemas de missão crítica · IA com evidência" width="100%">
+</p>
 
-- Tech Manager | Software Engineer Manager | Senior Software Engineer
-- 15+ anos de foco em Desenvolvimento Backend com algumas aplicações envolvendo Frontend
-- PHP | Golang | Python | NodeJS
-- Narrador de RPG no tempo livre, pai de 2 em tempo integral
+<p align="center">
+  <a href="https://www.linkedin.com/in/contatolemos">LinkedIn</a> ·
+  <a href="https://danlemos.com.br/">danlemos.com.br</a> ·
+  <a href="mailto:contato@danlemos.com.br">contato@danlemos.com.br</a>
+</p>
 
+## Sobre
 
-[![Picpay Badge](https://img.shields.io/badge/-Buy%20Me%20a%20Coffee-21C25E?style=flat-square&logo=picpay&logoColor=white&link=https://picpay.me/malka)](https://picpay.me/malka/)
+Engenheiro de software há 15 anos, a maior parte em sistemas de missão crítica, onde erro vira prejuízo. Lidero facilitando: tiro atrito do caminho do time, entro na arquitetura quando o risco é alto e traduzo o técnico para o negócio. Escrevo Go no dia a dia e uso agentes de IA no ciclo de desenvolvimento com medição e revisão, não com demo. Meu foco agora é crescer para gestão.
 
+## Como decido
 
-[![Website Badge](https://img.shields.io/badge/-Website-8B4513?style=flat-square&logo=xxxxxxx&logoColor=white&link=https://danlemos.com.br/)](https://danlemos.com.br/)
-[![E-mail Badge](https://img.shields.io/badge/-Email-0078D4?style=flat-square&logo=microsoft-outlook&logoColor=white&link=mailto:contato@danlemos.com.br)](mailto:contato@danlemos.com.br)
-[![Linkedin](https://img.shields.io/badge/-username-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/contatolemos)](https://www.linkedin.com/in/contatolemos)
-[![GitHub](https://img.shields.io/github/followers/danielmalka?label=follow&style=social)](https://github.com/danielmalka)
+- **Arquitetura: padrão primeiro.** Sistemas de alta escala repetem uns 8 padrões; decido pelo gargalo, não pela moda. [System Design na Prática: os 8 padrões](https://danlemos.com.br/blog/system-design-na-pratica-os-8-padroes)
+- **Pessoas: alinhar em voz alta.** Se os dois saem aliviados do 1:1 e a sprint mostra o descompasso, faltou alinhamento. [Alinhamento fantasma no 1:1](https://danlemos.com.br/blog/alinhamento-fantasma-no-1-1)
+- **IA: quem assina o commit é você.** Com agentes, a fila de review vira o gargalo: worktree, revisor fresco e política escrita. [Quem assina o commit continua sendo você](https://danlemos.com.br/blog/quem-assina-o-commit-continua-sendo-voce)
 
-![](https://komarev.com/ghpvc/?username=danielmalka&color=006bed)
+## Liderança
 
-### Minhas Skills
+- Como Tech Manager, entreguei um motor de cashback que elevou ~7,5% a receita líquida da área.
+- Lotes de ~10 milhões de linhas: de ~2 h para ~15 min, com rollout gradual de 5% a 100%.
+- Meço o time em três camadas (negócio, entrega com DORA e pessoas) e formo gente: Dojo de Go, onboarding e 1:1 como rotina.
 
-**Aplicações e dados**
+## Open source
 
-![PHP](https://img.shields.io/badge/-PHP-333333?style=flat&logo=PHP&logoColor=00599C)
-![Go](https://img.shields.io/badge/-Go-333333?style=flat&logo=go&logoColor=007396)
-![JavaScript](https://img.shields.io/badge/-JavaScript-333333?style=flat&logo=javascript)
-![Typescript](https://img.shields.io/badge/-Typescript-333333?style=flat&logo=typescript)
-![Python](https://img.shields.io/badge/-Python-333333?style=flat&logo=python&logoColor=1572B6)
-![Flutter](https://img.shields.io/badge/-Flutter-333333?style=flat&logo=Flutter)
-![React](https://img.shields.io/badge/-React-333333?style=flat&logo=react)
-![React Native](https://img.shields.io/badge/-React%20Native-333333?style=flat&logo=react)
-![MySQL](https://img.shields.io/badge/-MySQL-333333?style=flat&logo=mysql)
-![Postgres](https://img.shields.io/badge/PostgreSQL-333333?style=flat&logo=postgresql)
-![Mongo](https://img.shields.io/badge/MongoDB-333333?style=flat&logo=mongodb)
+<a href="https://github.com/danielmalka/dev-harness"><img src="profile/opensource-devharness.svg" alt="dev-harness. Kit de desenvolvimento assistido por IA para o Claude Code: coordenador, agentes especialistas, skills e fluxo de PRD e tickets, com gates de revisão e um painel local. Cada fatia só avança com evidência de que foi verificada." width="100%"></a>
 
-**Inteligência Artificial**
+<a href="https://github.com/danielmalka/agendador-go"><img src="profile/opensource-agendador.svg" alt="agendador-go. Agendador de tarefas em Go: um binário, jobs em YAML com cron, sem shell e sem banco, com API e tela locais." width="100%"></a>
 
-![ChatGPT](https://img.shields.io/badge/-ChatGPT-333333?style=flat&logo=openai&logoColor=74AA9C)
-![Claude](https://img.shields.io/badge/-Claude-333333?style=flat&logo=claude&logoColor=D97757)
-![Gemini](https://img.shields.io/badge/-Gemini-333333?style=flat&logo=googlegemini&logoColor=8E75B2)
-![DeepSeek](https://img.shields.io/badge/-DeepSeek-333333?style=flat&logo=deepseek&logoColor=4D6BFF)
-![Grok](https://img.shields.io/badge/-Grok-333333?style=flat&logo=grok&logoColor=FFFFFF)
+## Escrevendo
 
-**Utilidades**
+Últimos posts de [danlemos.com.br](https://danlemos.com.br/):
 
-![Postman](https://img.shields.io/badge/-Postman-333333?style=flat&logo=postman)
-![Selenium](https://img.shields.io/badge/-Selenium-333333?style=flat&logo=selenium)
+<!-- POSTS:START -->
+- [O revisor da Alibaba aponta menos e acerta mais](https://danlemos.com.br/blog/open-code-review-alibaba)
+- [Padrão 8: Rate Limiting](https://danlemos.com.br/blog/rate-limiting)
+- [Padrão 7: Multi-step Processes](https://danlemos.com.br/blog/multi-step-processes)
+- [Padrão 6: Contention](https://danlemos.com.br/blog/contention)
+- [Padrão 5: Large Files](https://danlemos.com.br/blog/large-files)
+<!-- POSTS:END -->
 
-**DevOps**
+## Stack
 
-![Git](https://img.shields.io/badge/-Git-333333?style=flat&logo=git)
-![GitHub](https://img.shields.io/badge/-GitHub-333333?style=flat&logo=github)
-![Bitbucket](https://img.shields.io/badge/-Bitbucket-333333?style=flat&logo=bitbucket)
-![Docker](https://img.shields.io/badge/-Docker-333333?style=flat&logo=docker)
-![Kubernetes](https://img.shields.io/badge/-Kubernetes-333333?style=flat&logo=kubernetes&logoColor=326CE5)
+Go · PHP · Postgres · Docker · Kubernetes
 
-**Ferramentas de desenvolvimento**
+## Atividade
 
-![Visual Studio Code](https://img.shields.io/badge/-Visual%20Studio%20Code-333333?style=flat&logo=vscode&logoColor=007ACC)
-![Antigravity](https://img.shields.io/badge/-Antigravity-333333?style=flat&logo=antigravity&logoColor=2C2255)
-![Cursor](https://img.shields.io/badge/-Cursor-333333?style=flat&logo=cursor&logoColor=2C2255)
-![Jira](https://img.shields.io/badge/-Jira-333333?style=flat&logo=jira&logoColor=007ACC)
-![Figma](https://img.shields.io/badge/-Figma-333333?style=flat&logo=figma&logoColor=007ACC)
-![Canva](https://img.shields.io/badge/-Canva-333333?style=flat&logo=canva&logoColor=00C4CC)
-      
+<img src="profile/heatmap.svg" alt="Calendário de contribuições do último ano" width="100%">
+
+## Fale comigo
+
+- **Gestão / EM:** conversar sobre liderança de engenharia pelo [LinkedIn](https://www.linkedin.com/in/contatolemos)
+- **Mentoria:** carreira e backend em Go por [e-mail](mailto:contato@danlemos.com.br?subject=Mentoria)
+- **Palestras:** convites para eventos e comunidades por [e-mail](mailto:contato@danlemos.com.br?subject=Palestras)
