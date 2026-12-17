@@ -15,19 +15,21 @@
 
 ## 02 · Como decido
 
-<img src="profile/decide.svg" alt="Como decido: TODO(malka): título 1. TODO(malka): uma linha sobre a decisão e o link do post. TODO(malka): título 2. TODO(malka): uma linha sobre a decisão e o link do post. TODO(malka): título 3. TODO(malka): uma linha sobre a decisão e o link do post." width="100%">
+<img src="profile/decide.svg" alt="Como decido. Arquitetura: padrão primeiro; sistemas de alta escala repetem uns 8 padrões, decido pelo gargalo, não pela moda. Pessoas: alinhar em voz alta; se os dois saem aliviados do 1:1 e a sprint mostra o descompasso, faltou alinhamento. IA: quem assina o commit é você; com agentes, a fila de review vira o gargalo." width="100%">
 
-> TODO(malka): ligar cada cartão ao post ou ADR correspondente (3 links). Os textos ainda não foram definidos.
+- [System Design na Prática: os 8 padrões](https://danlemos.com.br/blog/system-design-na-pratica-os-8-padroes)
+- [Alinhamento fantasma no 1:1](https://danlemos.com.br/blog/alinhamento-fantasma-no-1-1)
+- [Quem assina o commit continua sendo você](https://danlemos.com.br/blog/quem-assina-o-commit-continua-sendo-voce)
 
 ## 03 · Liderança
 
-<img src="profile/leadership.svg" alt="Liderança: TODO(malka): o que você multiplica no time (1). TODO(malka): o que você multiplica no time (2). TODO(malka): o que você multiplica no time (3)." width="100%">
+<img src="profile/leadership.svg" alt="Liderança. Meço o time em três camadas: valor para o negócio, entrega (DORA) e saúde das pessoas. Removo atrito e traduzo Produto e técnica nos dois sentidos; balizo a arquitetura sem ditar código. Formo gente (Sensei Golang, Dojo, onboarding) para o time andar sem mim no caminho crítico." width="100%">
 
 ## 04 · Open source
 
-<a href="https://github.com/danielmalka/dev-harness"><img src="profile/opensource-devharness.svg" alt="dev-harness. Agentes de código sem trilho produzem mudanças difíceis de revisar. O dev-harness organiza o trabalho em papéis (planejar, construir, verificar, revisar) e só deixa uma fatia seguir com evidência de que foi testada. Uso: /dh:auto # planeja, constrói, verifica e revisa uma fatia" width="100%"></a>
+<a href="https://github.com/danielmalka/dev-harness"><img src="profile/opensource-devharness.svg" alt="dev-harness. Kit de desenvolvimento assistido por IA para o Claude Code: coordenador, agentes especialistas, skills e fluxo de PRD e tickets, com gates de revisão e um painel local. Cada fatia só avança com evidência de que foi verificada." width="100%"></a>
 
-<a href="https://github.com/danielmalka/agendador-go"><img src="profile/opensource-agendador.svg" alt="agendador-go. TODO(malka): descrever o agendador-go em uma frase (o repositório não tem descrição no GitHub)." width="100%"></a>
+<a href="https://github.com/danielmalka/agendador-go"><img src="profile/opensource-agendador.svg" alt="agendador-go. Agendador de jobs em Go: um binário lê um YAML e roda cada job pela expressão cron, sem shell, com API e tela web locais." width="100%"></a>
 
 ## 05 · Escrevendo
 

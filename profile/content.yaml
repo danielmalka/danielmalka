@@ -13,14 +13,13 @@ about: >-
 
 devharness:
   problem: >-
-    Agentes de código sem trilho produzem mudanças difíceis de revisar. O dev-harness organiza
-    o trabalho em papéis (planejar, construir, verificar, revisar) e só deixa uma fatia seguir
-    com evidência de que foi testada.
+    Kit de desenvolvimento assistido por IA para o Claude Code: coordenador, agentes especialistas,
+    skills e fluxo de PRD e tickets, com gates de revisão e um painel local. Cada fatia só avança
+    com evidência de que foi verificada.
   usage: "/dh:auto  # planeja, constrói, verifica e revisa uma fatia"
 
 agendador:
-  # GitHub has no description for agendador-go; replace this when the owner answers.
-  description: "TODO(malka): descrever o agendador-go em uma frase (o repositório não tem descrição no GitHub)."
+  description: "Agendador de jobs em Go: um binário lê um YAML e roda cada job pela expressão cron, sem shell, com API e tela web locais."
 
 stack: [Go, PHP, Postgres, Docker, Kubernetes]
 
@@ -32,20 +31,19 @@ contact:
   - title: "Palestras"
     hint: "Convites para eventos e comunidades (e-mail)."
 
-# TODO(malka): the three "Como decido" texts (ADR/post titles) are pending.
+# Sources: posts on danlemos.com.br (links in README section 02).
 decide:
-  - title: "TODO(malka): título 1"
-    line: "TODO(malka): uma linha sobre a decisão e o link do post."
-  - title: "TODO(malka): título 2"
-    line: "TODO(malka): uma linha sobre a decisão e o link do post."
-  - title: "TODO(malka): título 3"
-    line: "TODO(malka): uma linha sobre a decisão e o link do post."
+  - title: "Arquitetura: padrão primeiro"
+    line: "Sistemas de alta escala repetem uns 8 padrões; decido pelo gargalo, não pela moda."
+  - title: "Pessoas: alinhar em voz alta"
+    line: "Se os dois saem aliviados do 1:1 e a sprint mostra o descompasso, faltou alinhamento."
+  - title: "IA: quem assina o commit é você"
+    line: "Com agentes, a fila de review vira o gargalo: worktree, revisor fresco e política escrita."
 
-# TODO(malka): the three leadership lines are pending (no numbers that are not cleared).
 leadership:
-  - "TODO(malka): o que você multiplica no time (1)."
-  - "TODO(malka): o que você multiplica no time (2)."
-  - "TODO(malka): o que você multiplica no time (3)."
+  - "Meço o time em três camadas: valor para o negócio, entrega (DORA) e saúde das pessoas."
+  - "Removo atrito e traduzo Produto e técnica nos dois sentidos; balizo a arquitetura sem ditar código."
+  - "Formo gente (Sensei Golang, Dojo, onboarding) para o time andar sem mim no caminho crítico."
 
 # Links (used by the README, kept here as the single list):
 #   LinkedIn: https://www.linkedin.com/in/contatolemos
