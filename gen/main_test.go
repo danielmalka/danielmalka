@@ -87,8 +87,8 @@ func TestNewCardsIdempotent(t *testing.T) {
 			t.Errorf("%s missing or differs between runs", f)
 		}
 	}
-	if len(ra) != 8+4+2 {
-		t.Errorf("want 14 svgs, got %d", len(ra))
+	if len(ra) != 9+4+2 {
+		t.Errorf("want 15 svgs, got %d", len(ra))
 	}
 }
 

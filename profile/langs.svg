@@ -11,7 +11,7 @@
 
 <clipPath id="bar"><rect x="48" y="72" width="1104" height="32" rx="8"/></clipPath>
 <text x="48" y="48" class="b" font-size="20" fill="#9B93B0">Linguagens mais usadas nos repositórios públicos, por bytes</text>
-<g clip-path="url(#bar)"><rect x="48" y="72" width="837" height="32" fill="#8B5CF6"/><rect x="885" y="72" width="204" height="32" fill="#22D3EE"/><rect x="1089" y="72" width="24" height="32" fill="#E8B86D"/><rect x="1113" y="72" width="21" height="32" fill="#34D399"/><rect x="1134" y="72" width="18" height="32" fill="#9B93B0"/></g>
+<g clip-path="url(#bar)"><rect x="48" y="72" width="838" height="32" fill="#8B5CF6"/><rect x="886" y="72" width="204" height="32" fill="#22D3EE"/><rect x="1090" y="72" width="24" height="32" fill="#E8B86D"/><rect x="1114" y="72" width="21" height="32" fill="#34D399"/><rect x="1135" y="72" width="17" height="32" fill="#9B93B0"/></g>
 <circle cx="56" cy="141" r="8" fill="#8B5CF6"/>
 <text x="74" y="148" class="b" font-size="20"><tspan fill="#EDE8F5">Go</tspan><tspan fill="#9B93B0"> 75,9%</tspan></text>
 <circle cx="424" cy="141" r="8" fill="#22D3EE"/>

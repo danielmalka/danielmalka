@@ -57,7 +57,7 @@ func fixtureCards(t *testing.T) map[string]func() ([]byte, error) {
 		"heatmap-3d":       func() ([]byte, error) { return Heatmap3D(fixtureWeeks(), 1234) },
 		"langs":            func() ([]byte, error) { return Langs(fixtureLangs) },
 		"title-sobre":      func() ([]byte, error) { return Title(Sections[0]) },
-		"title-contato":    func() ([]byte, error) { return Title(Sections[7]) },
+		"title-contato":    func() ([]byte, error) { return Title(Sections[8]) },
 		"btn-site":         func() ([]byte, error) { return Buttons[1].Render() },
 		"btn-curriculo":    func() ([]byte, error) { return Buttons[3].Render() },
 	}

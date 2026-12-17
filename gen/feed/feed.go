@@ -6,8 +6,10 @@ import (
 	"encoding/xml"
 	"errors"
 	"fmt"
+	"html"
 	"io"
 	"net/http"
+	"regexp"
 	"strings"
 	"time"
 )
@@ -17,13 +19,14 @@ const (
 	EndMarker   = "<!-- POSTS:END -->"
 )
 
-// Post is one feed item.
-type Post struct{ Title, Link string }
+// Post is one feed item; Desc is the plain-text summary (may be empty).
+type Post struct{ Title, Link, Desc string }
 
 type rss struct {
 	Items []struct {
 		Title string `xml:"title"`
 		Link  string `xml:"link"`
+		Desc  string `xml:"description"`
 	} `xml:"channel>item"`
 }
 
@@ -39,7 +42,7 @@ func Parse(r io.Reader, n int) ([]Post, error) {
 		if title == "" || link == "" {
 			continue
 		}
-		out = append(out, Post{title, link})
+		out = append(out, Post{title, link, summarize(it.Desc, maxDesc)})
 		if len(out) == n {
 			break
 		}
@@ -79,8 +82,38 @@ func ReplaceBlock(readme string, posts []Post) (string, error) {
 	b.WriteString("\n")
 	for _, p := range posts {
 		title := strings.NewReplacer("[", `\[`, "]", `\]`).Replace(p.Title)
-		fmt.Fprintf(&b, "- [%s](%s)\n", title, p.Link)
+		fmt.Fprintf(&b, "- [%s](%s)", title, p.Link)
+		if p.Desc != "" {
+			fmt.Fprintf(&b, ": %s", escapeMD(p.Desc))
+		}
+		b.WriteString("\n")
 	}
 	b.WriteString(readme[e:])
 	return b.String(), nil
+}
+
+const maxDesc = 160
+
+var tagRE = regexp.MustCompile(`<[^>]*>`)
+
+// summarize strips tags and entities, collapses spaces and cuts at a word boundary with "…".
+func summarize(s string, limit int) string {
+	s = strings.Join(strings.Fields(html.UnescapeString(tagRE.ReplaceAllString(s, ""))), " ")
+	r := []rune(s)
+	if len(r) <= limit {
+		return s
+	}
+	cut := string(r[:limit])
+	if r[limit] != ' ' {
+		if i := strings.LastIndex(cut, " "); i > 0 {
+			cut = cut[:i]
+		}
+	}
+	return strings.TrimRight(cut, " ,;:.-") + "…"
+}
+
+// escapeMD escapes Markdown and HTML specials so feed text stays inert.
+func escapeMD(s string) string {
+	return strings.NewReplacer(`\`, `\\`, "`", "\\`", "*", `\*`, "_", `\_`, "[", `\[`, "]", `\]`,
+		"<", "&lt;", ">", "&gt;", "&", "&amp;", "|", `\|`).Replace(s)
 }

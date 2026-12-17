@@ -9,10 +9,11 @@ var Sections = []Section{
 	{"decido", "02", "Como decido"},
 	{"lideranca", "03", "Liderança"},
 	{"opensource", "04", "Open source"},
-	{"escrevendo", "05", "Escrevendo"},
-	{"stack", "06", "Stack"},
-	{"atividade", "07", "Atividade"},
-	{"contato", "08", "Fale comigo"},
+	{"projeto", "05", "Projeto próprio"},
+	{"escrevendo", "06", "Escrevendo"},
+	{"stack", "07", "Stack"},
+	{"atividade", "08", "Atividade"},
+	{"contato", "09", "Fale comigo"},
 }
 
 // File is the output name under profile/.

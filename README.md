@@ -10,44 +10,64 @@
   <a href="https://danlemos.com.br/assets/download/manager.pdf"><img src="profile/btn-curriculo.svg" alt="Baixar currículo" height="56"></a>
 </p>
 
-## <img src="profile/title-sobre.svg" alt="01 / Sobre" width="100%">
+### <img src="profile/title-sobre.svg" alt="01 / Sobre" width="100%">
 
 Engenheiro de software há 15 anos, a maior parte em sistemas de missão crítica, onde erro vira prejuízo. Lidero facilitando: tiro atrito do caminho do time, entro na arquitetura quando o risco é alto e traduzo o técnico para o negócio. Escrevo Go no dia a dia e uso agentes de IA no ciclo de desenvolvimento com medição e revisão, não com demo. Meu foco agora é crescer para gestão.
 
-## <img src="profile/title-decido.svg" alt="02 / Como decido" width="100%">
+### <img src="profile/title-decido.svg" alt="02 / Como decido" width="100%">
 
 - **Arquitetura: padrão primeiro.** Sistemas de alta escala repetem uns 8 padrões; decido pelo gargalo, não pela moda. [System Design na Prática: os 8 padrões](https://danlemos.com.br/blog/system-design-na-pratica-os-8-padroes)
 - **Pessoas: alinhar em voz alta.** Se os dois saem aliviados do 1:1 e a sprint mostra o descompasso, faltou alinhamento. [Alinhamento fantasma no 1:1](https://danlemos.com.br/blog/alinhamento-fantasma-no-1-1)
 - **IA: quem assina o commit é você.** Com agentes, a fila de review vira o gargalo: worktree, revisor fresco e política escrita. [Quem assina o commit continua sendo você](https://danlemos.com.br/blog/quem-assina-o-commit-continua-sendo-voce)
 
-## <img src="profile/title-lideranca.svg" alt="03 / Liderança" width="100%">
+### <img src="profile/title-lideranca.svg" alt="03 / Liderança" width="100%">
 
-- Como Tech Manager, entreguei um motor de cashback que elevou ~7,5% a receita líquida da área.
-- Lotes de ~10 milhões de linhas: de ~2 h para ~15 min, com rollout gradual de 5% a 100%.
-- Meço o time em três camadas (negócio, entrega com DORA e pessoas) e formo gente: Dojo de Go, onboarding e 1:1 como rotina.
+| **Resultado de negócio** | **Entrega segura** | **Time e métricas** |
+| --- | --- | --- |
+| No PicPay, como Tech Manager, liderei a evolução do motor de cashback com clusterização, em parceria com Produto e Dados. O resultado foi +7,5% de receita líquida na área de Afiliados. | Lotes de ~10 milhões de linhas caíram de ~2 h para ~15 min com Go e Postgres. O rollout foi gradual com feature flags, de 5% a 100%, com rollback seguro. | Meço o time em três camadas: negócio, entrega (DORA) e pessoas. Formo gente com Dojo de Go, onboarding e 1:1s, para o time andar sem mim no caminho crítico. |
 
-## <img src="profile/title-opensource.svg" alt="04 / Open source" width="100%">
+### <img src="profile/title-opensource.svg" alt="04 / Open source" width="100%">
+
+Mantenho ferramentas abertas porque elas nascem do meu próprio fluxo de trabalho com agentes e jobs.
 
 <a href="https://github.com/danielmalka/dev-harness"><img src="profile/opensource-devharness.svg" alt="dev-harness. Kit de desenvolvimento assistido por IA para o Claude Code: coordenador, agentes especialistas, skills e fluxo de PRD e tickets, com gates de revisão e um painel local. Cada fatia só avança com evidência de que foi verificada." width="100%"></a>
 
+- Instala como plugin do Claude Code e leva um pedido da ideia à entrega, com coordenador, agentes especialistas e comandos `/dh:*`.
+- Encadeia descoberta, plano, build, revisão e verificação com `/dh:auto`.
+- Grava memória, PRDs, ADRs e tarefas em `.harness/` no próprio repositório.
+
+[Repositório](https://github.com/danielmalka/dev-harness) · [Releases](https://github.com/danielmalka/dev-harness/releases) · [Tutorial](https://github.com/danielmalka/dev-harness/blob/main/docs/tutorial.html) · [Changelog](https://github.com/danielmalka/dev-harness/blob/main/CHANGELOG.md)
+
 <a href="https://github.com/danielmalka/agendador-go"><img src="profile/opensource-agendador.svg" alt="agendador-go. Agendador de tarefas em Go: um binário, jobs em YAML com cron, sem shell e sem banco, com API e tela locais." width="100%"></a>
 
-## <img src="profile/title-escrevendo.svg" alt="05 / Escrevendo" width="100%">
+- Um binário em Go, sem banco: lê jobs de um YAML e roda cada um no seu cron, sem passar por shell.
+- Cada job roda em seu próprio grupo de processos, com timeout, e pula o disparo se a execução anterior ainda não terminou.
+- API HTTP e tela web locais (`127.0.0.1:8899`) para criar jobs, pausar e ver execuções e logs.
 
-Últimos posts de [danlemos.com.br](https://danlemos.com.br/):
+[Repositório](https://github.com/danielmalka/agendador-go)
+
+### <img src="profile/title-projeto.svg" alt="05 / Projeto próprio" width="100%">
+
+Sou o criador e dono do [CateAqui](https://cateaqui.com.br), site de ofertas da Amazon, Mercado Livre e Shopee com curadoria diária. Tem links de afiliado. Está em produção, feito em Go e Next.js.
+
+### <img src="profile/title-escrevendo.svg" alt="06 / Escrevendo" width="100%">
+
+Escrevo sobre arquitetura, liderança e IA aplicada. Os cinco textos mais recentes:
 
 <!-- POSTS:START -->
-- [O revisor da Alibaba aponta menos e acerta mais](https://danlemos.com.br/blog/open-code-review-alibaba)
-- [Padrão 8: Rate Limiting](https://danlemos.com.br/blog/rate-limiting)
-- [Padrão 7: Multi-step Processes](https://danlemos.com.br/blog/multi-step-processes)
-- [Padrão 6: Contention](https://danlemos.com.br/blog/contention)
-- [Padrão 5: Large Files](https://danlemos.com.br/blog/large-files)
+- [O revisor da Alibaba aponta menos e acerta mais](https://danlemos.com.br/blog/open-code-review-alibaba): A Alibaba abriu o revisor de código que usa pipeline determinístico mais agente. No benchmark da própria empresa: 33,9% de precisão contra 7,2% do Claude Code.
+- [Padrão 8: Rate Limiting](https://danlemos.com.br/blog/rate-limiting): Token bucket, sliding window e estado compartilhado no Redis: como limitar requisições de verdade, sem o limiter de mentira que cada réplica conta sozinha.
+- [Padrão 7: Multi-step Processes](https://danlemos.com.br/blog/multi-step-processes): Cobrou o cliente e o passo seguinte falhou? Saga e workflow engines para coordenar processos distribuídos que precisam desfazer o que já foi feito, na ordem…
+- [Padrão 6: Contention](https://danlemos.com.br/blog/contention): Quando dois clientes compram o mesmo último ingresso: pessimistic locking, optimistic concurrency e reservas para fechar a fresta entre ler e gravar, sem vender…
+- [Padrão 5: Large Files](https://danlemos.com.br/blog/large-files): Presigned URLs, multipart upload e CDN: como mover gigabytes sem transformar seus servidores em intermediários caros e frágeis de bytes.
 <!-- POSTS:END -->
 
-## <img src="profile/title-stack.svg" alt="06 / Stack" width="100%">
+Todos os textos em [danlemos.com.br/blog/postagens](https://danlemos.com.br/blog/postagens)
+
+### <img src="profile/title-stack.svg" alt="07 / Stack" width="100%">
 
 **Linguagens**<br>
-<kbd>Go</kbd> <kbd>PHP</kbd> <kbd>Python</kbd> <kbd>SQL</kbd>
+<kbd>Elixir</kbd> <kbd>Go</kbd> <kbd>Kotlin</kbd> <kbd>PHP</kbd> <kbd>Python</kbd> <kbd>SQL</kbd> <kbd>TypeScript</kbd>
 
 **Backend e dados**<br>
 <kbd>Postgres</kbd> <kbd>MySQL</kbd> <kbd>Redis</kbd> <kbd>Kafka</kbd> <kbd>MongoDB</kbd>
@@ -58,7 +78,7 @@ Engenheiro de software há 15 anos, a maior parte em sistemas de missão crític
 **Ferramentas**<br>
 <kbd>Git</kbd> <kbd>GitHub Actions</kbd> <kbd>WSL</kbd> <kbd>Claude Code</kbd>
 
-## <img src="profile/title-atividade.svg" alt="07 / Atividade" width="100%">
+### <img src="profile/title-atividade.svg" alt="08 / Atividade" width="100%">
 
 <img src="profile/langs.svg" alt="Linguagens mais usadas nos repositórios públicos" width="100%">
 
@@ -66,7 +86,7 @@ Engenheiro de software há 15 anos, a maior parte em sistemas de missão crític
 
 <img src="profile/heatmap-3d.svg" alt="Contribuições do último ano em barras 3D" width="100%">
 
-## <img src="profile/title-contato.svg" alt="08 / Fale comigo" width="100%">
+### <img src="profile/title-contato.svg" alt="09 / Fale comigo" width="100%">
 
 - **Gestão / EM:** conversar sobre liderança de engenharia pelo [LinkedIn](https://www.linkedin.com/in/contatolemos)
 - **Mentoria:** carreira e backend em Go por [e-mail](mailto:contato@danlemos.com.br?subject=Mentoria)
