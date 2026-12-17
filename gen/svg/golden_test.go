@@ -3,6 +3,7 @@ package svg
 import (
 	"bytes"
 	"flag"
+	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -26,12 +27,16 @@ func fixtureWeeks() [][]github.Day {
 		var wk []github.Day
 		for wd := 0; wd < 7; wd++ {
 			dt := start.AddDate(0, 0, w*7+wd)
-			wk = append(wk, github.Day{Date: dt.Format("2006-01-02"), Level: levels[(w*7+wd*3+w)%5], Weekday: wd})
+			wk = append(wk, github.Day{Date: dt.Format("2006-01-02"), Level: levels[(w*7+wd*3+w)%5], Count: ((w*7 + wd*3 + w) % 5) * ((w*7 + wd*3 + w) % 5), Weekday: wd})
 		}
 		weeks = append(weeks, wk)
 	}
 	return weeks
 }
+
+var (
+	fixtureLangs = []github.Lang{{Name: "Go", Bytes: 620000}, {Name: "PHP", Bytes: 240000}, {Name: "Python", Bytes: 80000}, {Name: "Shell", Bytes: 40000}, {Name: "SQL", Bytes: 20000}}
+)
 
 func fixtureCards(t *testing.T) map[string]func() ([]byte, error) {
 	t.Helper()
@@ -49,6 +54,12 @@ func fixtureCards(t *testing.T) map[string]func() ([]byte, error) {
 		"agendador":        func() ([]byte, error) { return Agendador(c, "", "Go") },
 		"agendador-nolang": func() ([]byte, error) { return Agendador(c, "", "") },
 		"heatmap":          func() ([]byte, error) { return Heatmap(fixtureWeeks(), 1234) },
+		"heatmap-3d":       func() ([]byte, error) { return Heatmap3D(fixtureWeeks(), 1234) },
+		"langs":            func() ([]byte, error) { return Langs(fixtureLangs) },
+		"title-sobre":      func() ([]byte, error) { return Title(Sections[0]) },
+		"title-contato":    func() ([]byte, error) { return Title(Sections[7]) },
+		"btn-site":         func() ([]byte, error) { return Buttons[1].Render() },
+		"btn-curriculo":    func() ([]byte, error) { return Buttons[3].Render() },
 	}
 }
 
@@ -90,7 +101,7 @@ func TestMinFontSize(t *testing.T) {
 				t.Errorf("%s: font-size %d < 20", name, n)
 			}
 		}
-		if !strings.Contains(string(got), `viewBox="0 0 1200 `) {
+		if !strings.HasPrefix(name, "btn-") && !strings.Contains(string(got), `viewBox="0 0 1200 `) { // buttons are natural-size
 			t.Errorf("%s: viewBox is not 1200 wide", name)
 		}
 	}
@@ -137,5 +148,32 @@ func TestEscapeAndPlaceholder(t *testing.T) {
 	}
 	if !IsPlaceholder("TODO(malka): x") || IsPlaceholder("done") {
 		t.Error("IsPlaceholder")
+	}
+}
+
+func TestAllSectionsAndButtons(t *testing.T) {
+	for i, sec := range Sections {
+		b, err := Title(sec)
+		if err != nil || !bytes.Contains(b, []byte(`aria-label="`+sec.Num+" / "+sec.Name+`"`)) || sec.Num != fmt.Sprintf("%02d", i+1) {
+			t.Errorf("section %v: err=%v", sec, err)
+		}
+		if bytes.Contains(b, []byte(`class="b"`)) || bytes.Contains(b, []byte(`class="m"`)) {
+			t.Errorf("%s uses a font other than Outfit", sec.Slug)
+		}
+	}
+	for _, bt := range Buttons {
+		if _, err := bt.Render(); err != nil {
+			t.Error(err)
+		}
+	}
+}
+
+func TestLangsAndHeatmapEdge(t *testing.T) {
+	if _, err := Langs(nil); err == nil {
+		t.Error("empty langs must fail so the previous SVG is kept")
+	}
+	b, err := Heatmap3D(nil, 0) // no data renders an empty chart, not a panic
+	if err != nil || !bytes.Contains(b, []byte("</svg>")) {
+		t.Errorf("empty 3d: %v", err)
 	}
 }

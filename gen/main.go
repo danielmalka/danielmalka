@@ -1,4 +1,4 @@
-// Command gen builds the header, open source and heatmap SVGs and the README posts block.
+// Command gen builds the profile SVGs (header, titles, buttons, open source, langs, heatmaps) and the README posts block.
 // The README prose is hand-written Markdown, not generated.
 package main
 
@@ -21,7 +21,7 @@ import (
 
 const login = "danielmalka"
 
-var allCards = []string{"header", "opensource", "heatmap", "posts"}
+var allCards = []string{"header", "titles", "buttons", "opensource", "langs", "heatmap", "heatmap-3d", "posts"}
 
 type options struct {
 	only, content, out, readme, apiURL, feedURL string
@@ -116,6 +116,40 @@ func buildCard(name string, c svg.Content, profile func() (*github.Profile, erro
 	case "header":
 		b, err := svg.Header(c)
 		return out("header.svg", b, err)
+	case "titles", "buttons":
+		files := map[string][]byte{}
+		render := func(file string, fn func() ([]byte, error)) error {
+			b, err := fn()
+			files[filepath.Join(o.out, file)] = b
+			return err
+		}
+		if name == "titles" {
+			for _, s := range svg.Sections {
+				if err := render(s.File(), func() ([]byte, error) { return svg.Title(s) }); err != nil {
+					return nil, err
+				}
+			}
+		} else {
+			for _, b := range svg.Buttons {
+				if err := render(b.File(), b.Render); err != nil {
+					return nil, err
+				}
+			}
+		}
+		return files, nil
+	case "langs", "heatmap-3d":
+		p, err := profile()
+		if err != nil {
+			return nil, err
+		}
+		var b []byte
+		switch name {
+		case "langs":
+			b, err = svg.Langs(p.Langs)
+		default:
+			b, err = svg.Heatmap3D(p.Weeks, p.Total)
+		}
+		return out(name+".svg", b, err)
 	case "heatmap":
 		p, err := profile()
 		if err != nil {

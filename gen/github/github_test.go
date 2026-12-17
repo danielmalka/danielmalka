@@ -76,3 +76,39 @@ func TestFetchErrors(t *testing.T) {
 		})
 	}
 }
+
+const langsBody = `{"data":{"user":{
+ "repositories":{"nodes":[
+  {"languages":{"edges":[{"size":900,"node":{"name":"Go"}},{"size":100,"node":{"name":"Shell"}}]}},
+  {"languages":{"edges":[{"size":300,"node":{"name":"Go"}},{"size":400,"node":{"name":"PHP"}},{"size":50,"node":{"name":"C"}},
+    {"size":50,"node":{"name":"B"}},{"size":50,"node":{"name":"A"}},{"size":10,"node":{"name":"Z"}}]}}]},
+ "contributionsCollection":{
+  "contributionCalendar":{"totalContributions":321,"weeks":[]}}}}}`
+
+func TestFetchLangs(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		b, _ := io.ReadAll(r.Body)
+		for _, key := range []string{"languages"} {
+			if !strings.Contains(string(b), key) {
+				t.Errorf("query lacks %s", key)
+			}
+		}
+		io.WriteString(w, langsBody)
+	}))
+	defer srv.Close()
+	p, err := (&Client{URL: srv.URL, Token: "t"}).Fetch(context.Background(), "x", time.Unix(0, 0), time.Unix(1, 0))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.Total != 321 {
+		t.Errorf("total %d, want 321", p.Total)
+	}
+	// Go 1200, PHP 400, Shell 100, then ties at 50 by name: A, B (C and Z cut).
+	var names []string
+	for _, l := range p.Langs {
+		names = append(names, l.Name)
+	}
+	if got := strings.Join(names, ","); got != "Go,PHP,Shell,A,B" || p.Langs[0].Bytes != 1200 {
+		t.Errorf("langs %v", p.Langs)
+	}
+}

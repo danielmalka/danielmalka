@@ -1,0 +1,15 @@
+{{define "title"}}{{template "open" .}}{{template "card" .}}
+<text x="48" y="52" class="t" font-size="34"><tspan fill="{{.C.Accent}}">{{esc .Num}}</tspan><tspan fill="{{.C.Muted}}"> / </tspan><tspan fill="{{.C.Text}}">{{esc .Name}}</tspan></text>
+<rect x="48" y="{{sub .H 18}}" width="96" height="3" rx="1.5" fill="url(#g)"/>
+{{template "close"}}{{end}}
+{{define "button"}}<svg xmlns="http://www.w3.org/2000/svg" width="{{.W}}" height="{{.H}}" viewBox="0 0 {{.W}} {{.H}}" role="img" aria-label="{{esc .Label}}">
+<title>{{esc .Label}}</title>
+<defs>
+<style>/*FONTS*/</style>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{{.C.Primary}}"/><stop offset="1" stop-color="{{.C.Accent}}"/></linearGradient>
+</defs>
+{{if .Primary}}<rect width="{{.W}}" height="{{.H}}" rx="{{.C.RadiusChip}}" fill="url(#g)"/>
+<text x="{{.W | half}}" y="36" text-anchor="middle" class="t" font-size="22" fill="{{.C.Void}}">{{esc .Label}}</text>
+{{else}}<rect x=".5" y=".5" width="{{sub .W 1}}" height="{{sub .H 1}}" rx="{{.C.RadiusChip}}" fill="{{.C.VoidElevated}}" stroke="{{.C.Accent}}" stroke-opacity=".5"/>
+<text x="{{.W | half}}" y="36" text-anchor="middle" class="t" font-size="22" fill="{{.C.Accent}}">{{esc .Label}}</text>
+{{end}}{{template "close"}}{{end}}

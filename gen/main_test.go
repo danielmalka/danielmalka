@@ -62,6 +62,48 @@ func TestIdempotent(t *testing.T) {
 	}
 }
 
+const statsAPIBody = `{"data":{"user":{
+ "repositories":{"nodes":[{"languages":{"edges":[{"size":100,"node":{"name":"Go"}}]}}]},
+ "contributionsCollection":{"contributionCalendar":{"totalContributions":2,"weeks":[
+ {"contributionDays":[{"date":"2026-12-13","contributionCount":0,"contributionLevel":"NONE","weekday":0},
+  {"date":"2026-12-14","contributionCount":2,"contributionLevel":"SECOND_QUARTILE","weekday":1}]}]}}},
+ "dh":null,"ag":null}}`
+
+func TestNewCardsIdempotent(t *testing.T) {
+	t.Setenv("GITHUB_TOKEN", "test-token")
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { io.WriteString(w, statsAPIBody) }))
+	defer srv.Close()
+	const only = "titles,buttons,langs,heatmap-3d"
+	a, b := opts(t, only, srv.URL), opts(t, only, srv.URL)
+	var out bytes.Buffer
+	for _, o := range []options{a, a, b} {
+		if code := build(o, &out, &out); code != 0 {
+			t.Fatalf("exit %d: %s", code, out.String())
+		}
+	}
+	ra, rb := readAll(t, a.out), readAll(t, b.out)
+	for _, f := range []string{"title-sobre.svg", "title-contato.svg", "btn-curriculo.svg", "langs.svg", "heatmap-3d.svg"} {
+		if ra[f] == "" || ra[f] != rb[f] {
+			t.Errorf("%s missing or differs between runs", f)
+		}
+	}
+	if len(ra) != 8+4+2 {
+		t.Errorf("want 14 svgs, got %d", len(ra))
+	}
+}
+
+func TestEmptyLangsKeepsPreviousSVG(t *testing.T) {
+	t.Setenv("GITHUB_TOKEN", "test-token")
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { io.WriteString(w, apiBody) })) // no repos
+	defer srv.Close()
+	o := opts(t, "langs", srv.URL)
+	_ = os.WriteFile(filepath.Join(o.out, "langs.svg"), []byte("OLD"), 0o644)
+	var out bytes.Buffer
+	if code := build(o, &out, &out); code == 0 || readAll(t, o.out)["langs.svg"] != "OLD" {
+		t.Errorf("exit %d, langs.svg=%q", code, readAll(t, o.out)["langs.svg"])
+	}
+}
+
 func TestFailureKeepsPreviousSVG(t *testing.T) {
 	t.Setenv("GITHUB_TOKEN", "test-token")
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(502) }))

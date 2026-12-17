@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"sort"
 	"time"
 )
 
@@ -30,9 +31,19 @@ type Day struct {
 	Weekday int    `json:"weekday"`
 }
 
+// Lang is one language and the bytes of code written in it.
+type Lang struct {
+	Name  string
+	Bytes int
+}
+
+// topLangs is how many languages the langs card shows.
+const topLangs = 5
+
 // Profile is everything the generator needs from the API.
 type Profile struct {
 	Total        int
+	Langs        []Lang // top languages across public repos, by bytes
 	Weeks        [][]Day
 	ReleaseTag   string
 	ReleaseDate  string // YYYY-MM-DD, as published
@@ -40,8 +51,12 @@ type Profile struct {
 	AgendadorLng string
 }
 
+// repositories(first:100) is enough for this profile; shortcut: no pagination, add it past 100 public repos.
 const query = `query($login:String!,$from:DateTime!,$to:DateTime!){
-  user(login:$login){contributionsCollection(from:$from,to:$to){contributionCalendar{
+  user(login:$login){
+    repositories(privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false,first:100){nodes{
+      languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}
+    contributionsCollection(from:$from,to:$to){contributionCalendar{
     totalContributions weeks{contributionDays{date contributionCount contributionLevel weekday}}}}}
   dh:repository(owner:$login,name:"dev-harness"){latestRelease{tagName publishedAt}}
   ag:repository(owner:$login,name:"agendador-go"){description primaryLanguage{name}}
@@ -50,6 +65,18 @@ const query = `query($login:String!,$from:DateTime!,$to:DateTime!){
 type response struct {
 	Data struct {
 		User *struct {
+			Repos struct {
+				Nodes []struct {
+					Langs struct {
+						Edges []struct {
+							Size int `json:"size"`
+							Node struct {
+								Name string `json:"name"`
+							} `json:"node"`
+						} `json:"edges"`
+					} `json:"languages"`
+				} `json:"nodes"`
+			} `json:"repositories"`
 			CC struct {
 				Cal struct {
 					Total int `json:"totalContributions"`
@@ -125,6 +152,26 @@ func (c *Client) Fetch(ctx context.Context, login string, from, to time.Time) (*
 	p := &Profile{Total: r.Data.User.CC.Cal.Total}
 	for _, w := range r.Data.User.CC.Cal.Weeks {
 		p.Weeks = append(p.Weeks, w.Days)
+	}
+	u := r.Data.User
+	bytesBy := map[string]int{}
+	for _, n := range u.Repos.Nodes {
+		for _, e := range n.Langs.Edges {
+			bytesBy[e.Node.Name] += e.Size
+		}
+	}
+	for name, b := range bytesBy {
+		p.Langs = append(p.Langs, Lang{name, b})
+	}
+	// Bytes desc, then name: map order must not leak into the output.
+	sort.Slice(p.Langs, func(i, j int) bool {
+		if p.Langs[i].Bytes != p.Langs[j].Bytes {
+			return p.Langs[i].Bytes > p.Langs[j].Bytes
+		}
+		return p.Langs[i].Name < p.Langs[j].Name
+	})
+	if len(p.Langs) > topLangs {
+		p.Langs = p.Langs[:topLangs]
 	}
 	if dh := r.Data.DH; dh != nil && dh.Rel != nil {
 		p.ReleaseTag = dh.Rel.Tag
