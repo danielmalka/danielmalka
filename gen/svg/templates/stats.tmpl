@@ -1,0 +1,20 @@
+{{define "stats"}}{{template "open" .}}{{template "card" .}}
+{{range .Tiles}}<rect x="{{.X}}" y="{{.Y}}" width="{{$.TW}}" height="{{$.TH}}" rx="{{$.C.RadiusChip}}" fill="{{$.C.VoidSoft}}"/>
+<text x="{{add .X 24}}" y="{{add .Y 58}}" class="m" font-size="40" fill="{{$.C.Accent}}">{{.Value}}</text>
+<text x="{{add .X 24}}" y="{{add .Y 88}}" class="b" font-size="20" fill="{{$.C.Muted}}">{{esc .Label}}</text>
+{{end}}{{template "close"}}{{end}}
+{{define "langs"}}{{template "open" .}}{{template "card" .}}
+<clipPath id="bar"><rect x="{{.BX}}" y="72" width="{{.BW}}" height="32" rx="8"/></clipPath>
+<text x="48" y="48" class="b" font-size="20" fill="{{.C.Muted}}">Linguagens mais usadas nos repositórios públicos, por bytes</text>
+<g clip-path="url(#bar)">{{range .Segs}}<rect x="{{.X}}" y="72" width="{{.W}}" height="32" fill="{{.Fill}}"/>{{end}}</g>
+{{range .Segs}}<circle cx="{{add .LX 8}}" cy="{{sub .LY 7}}" r="8" fill="{{.Fill}}"/>
+<text x="{{add .LX 26}}" y="{{.LY}}" class="b" font-size="20"><tspan fill="{{$.C.Text}}">{{esc .Name}}</tspan><tspan fill="{{$.C.Muted}}"> {{.Share}}</tspan></text>
+{{end}}{{template "close"}}{{end}}
+{{define "heatmap3d"}}{{template "open" .}}{{template "card" .}}
+<text x="48" y="58" class="t" font-size="26" fill="{{.C.Accent}}">{{.Total}}</text>
+<text x="{{add 60 (mul (len (printf "%d" .Total)) 16)}}" y="58" class="b" font-size="20" fill="{{.C.Muted}}">contribuições no último ano · pico de {{.Max}} em um dia</text>
+{{range .Bars}}<polygon points="{{index .Pts 0}}" fill="{{index .Fills 0}}"/>{{if .HasSide}}<polygon points="{{index .Pts 1}}" fill="{{index .Fills 1}}"/><polygon points="{{index .Pts 2}}" fill="{{index .Fills 2}}"/>{{end}}
+{{end}}<text x="{{.LegendX}}" y="{{add .LegendY 14}}" text-anchor="end" class="b" font-size="20" fill="{{.C.Muted}}">menos</text>
+{{range $i, $f := .Ramp}}<rect x="{{add $.LegendX (add 10 (mul $i 20))}}" y="{{$.LegendY}}" width="{{$.Cell}}" height="{{$.Cell}}" rx="4" fill="{{$f}}"/>
+{{end}}<text x="{{add .LegendX 118}}" y="{{add .LegendY 14}}" class="b" font-size="20" fill="{{.C.Muted}}">mais</text>
+{{template "close"}}{{end}}

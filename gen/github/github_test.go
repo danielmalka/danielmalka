@@ -76,3 +76,39 @@ func TestFetchErrors(t *testing.T) {
 		})
 	}
 }
+
+const statsBody = `{"data":{"user":{"followers":{"totalCount":7},
+ "repositories":{"totalCount":9,"nodes":[
+  {"stargazerCount":5,"languages":{"edges":[{"size":900,"node":{"name":"Go"}},{"size":100,"node":{"name":"Shell"}}]}},
+  {"stargazerCount":2,"languages":{"edges":[{"size":300,"node":{"name":"Go"}},{"size":400,"node":{"name":"PHP"}},{"size":50,"node":{"name":"C"}},
+    {"size":50,"node":{"name":"B"}},{"size":50,"node":{"name":"A"}},{"size":10,"node":{"name":"Z"}}]}}]},
+ "contributionsCollection":{"totalPullRequestContributions":11,"totalIssueContributions":4,
+  "contributionCalendar":{"totalContributions":321,"weeks":[]}}}}}`
+
+func TestFetchStatsAndLangs(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		b, _ := io.ReadAll(r.Body)
+		for _, key := range []string{"followers", "stargazerCount", "languages", "totalPullRequestContributions", "totalIssueContributions"} {
+			if !strings.Contains(string(b), key) {
+				t.Errorf("query lacks %s", key)
+			}
+		}
+		io.WriteString(w, statsBody)
+	}))
+	defer srv.Close()
+	p, err := (&Client{URL: srv.URL, Token: "t"}).Fetch(context.Background(), "x", time.Unix(0, 0), time.Unix(1, 0))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := (Stats{Repos: 9, Stars: 7, Followers: 7, Contribs: 321, PRs: 11, Issues: 4}); p.Stats != want {
+		t.Errorf("stats %+v, want %+v", p.Stats, want)
+	}
+	// Go 1200, PHP 400, Shell 100, then ties at 50 by name: A, B (C and Z cut).
+	var names []string
+	for _, l := range p.Langs {
+		names = append(names, l.Name)
+	}
+	if got := strings.Join(names, ","); got != "Go,PHP,Shell,A,B" || p.Langs[0].Bytes != 1200 {
+		t.Errorf("langs %v", p.Langs)
+	}
+}
