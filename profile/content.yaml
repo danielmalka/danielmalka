@@ -1,0 +1,55 @@
+# Manual texts for the profile cards (pt-BR). Generated output lives next to this file.
+# Anything starting with "TODO(malka)" is an unanswered owner decision and is rendered as a placeholder.
+
+header:
+  title: 'Daniel Lemos · "Malka" — Staff Software Engineer'
+  tagline: "15 anos em backend de pagamentos · Go · liderança"
+
+about: >-
+  Passei os últimos 15 anos construindo backend de pagamentos: PIX, TED e cashback,
+  onde cada centavo precisa fechar. Escrevo Go no dia a dia e mantenho ferramentas
+  abertas para o meu próprio fluxo de trabalho. Hoje o meu foco é crescer para gestão,
+  multiplicando o que sei no time.
+
+devharness:
+  problem: >-
+    Agentes de código sem trilho produzem mudanças difíceis de revisar. O dev-harness organiza
+    o trabalho em papéis (planejar, construir, verificar, revisar) e só deixa uma fatia seguir
+    com evidência de que foi testada.
+  usage: "/dh:auto  # planeja, constrói, verifica e revisa uma fatia"
+
+agendador:
+  # GitHub has no description for agendador-go; replace this when the owner answers.
+  description: "TODO(malka): descrever o agendador-go em uma frase (o repositório não tem descrição no GitHub)."
+
+stack: [Go, PHP, Postgres, Docker, Kubernetes]
+
+contact:
+  - title: "Gestão / EM"
+    hint: "Conversar sobre liderança de engenharia (LinkedIn)."
+  - title: "Mentoria"
+    hint: "Carreira e backend em Go (e-mail)."
+  - title: "Palestras"
+    hint: "Convites para eventos e comunidades (e-mail)."
+
+# TODO(malka): the three "Como decido" texts (ADR/post titles) are pending.
+decide:
+  - title: "TODO(malka): título 1"
+    line: "TODO(malka): uma linha sobre a decisão e o link do post."
+  - title: "TODO(malka): título 2"
+    line: "TODO(malka): uma linha sobre a decisão e o link do post."
+  - title: "TODO(malka): título 3"
+    line: "TODO(malka): uma linha sobre a decisão e o link do post."
+
+# TODO(malka): the three leadership lines are pending (no numbers that are not cleared).
+leadership:
+  - "TODO(malka): o que você multiplica no time (1)."
+  - "TODO(malka): o que você multiplica no time (2)."
+  - "TODO(malka): o que você multiplica no time (3)."
+
+# Links (used by the README, kept here as the single list):
+#   LinkedIn: https://www.linkedin.com/in/contatolemos
+#   Site:     https://danlemos.com.br/
+#   E-mail:   contato@danlemos.com.br
+# Left out on purpose, pending the owner's answer: PicPay "Buy me a coffee" badge
+#   (https://picpay.me/malka). It does not fit an engineering-management audience.

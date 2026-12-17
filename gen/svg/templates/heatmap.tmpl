@@ -1,0 +1,10 @@
+{{define "heatmap"}}{{template "open" .}}{{template "card" .}}
+<text x="48" y="58" class="m" font-size="26" fill="{{.C.Accent}}">{{.Total}}</text>
+<text x="{{add 48 (mul (len (printf "%d" .Total)) 17)}}" y="58" class="b" font-size="18" fill="{{.C.Muted}}">  contribuições no último ano</text>
+{{range .Months}}<text x="{{.X}}" y="{{.Y}}" class="b" font-size="12" fill="{{$.C.Muted}}">{{.Text}}</text>
+{{end}}{{range .Days}}<text x="{{.X}}" y="{{.Y}}" text-anchor="end" class="b" font-size="11" fill="{{$.C.Muted}}">{{.Text}}</text>
+{{end}}{{range .Cells}}<rect x="{{.X}}" y="{{.Y}}" width="{{$.Cell}}" height="{{$.Cell}}" rx="4" fill="{{.Fill}}"/>
+{{end}}<text x="{{.LegendX}}" y="262" text-anchor="end" class="b" font-size="12" fill="{{.C.Muted}}">menos</text>
+{{range $i, $f := .Ramp}}<rect x="{{add $.LegendX (add 8 (mul $i 19))}}" y="250" width="{{$.Cell}}" height="{{$.Cell}}" rx="4" fill="{{$f}}"/>
+{{end}}<text x="{{add .LegendX 112}}" y="262" class="b" font-size="12" fill="{{.C.Muted}}">mais</text>
+{{template "close"}}{{end}}

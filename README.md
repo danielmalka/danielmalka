@@ -1,64 +1,58 @@
-## *"Malka"* - Daniel Lemos 
+<!-- Generated cards live in profile/ (see gen/). Edit texts in profile/content.yaml, then run: cd gen && go run . -->
+<p align="center">
+  <img src="profile/header.svg" alt="Daniel Lemos · &quot;Malka&quot; — Staff Software Engineer. 15 anos em backend de pagamentos · Go · liderança" width="100%">
+</p>
 
-- Tech Manager | Software Engineer Manager | Senior Software Engineer
-- 15+ anos de foco em Desenvolvimento Backend com algumas aplicações envolvendo Frontend
-- PHP | Golang | Python | NodeJS
-- Narrador de RPG no tempo livre, pai de 2 em tempo integral
+<p align="center">
+  <a href="https://www.linkedin.com/in/contatolemos">LinkedIn</a> ·
+  <a href="https://danlemos.com.br/">danlemos.com.br</a> ·
+  <a href="mailto:contato@danlemos.com.br">contato@danlemos.com.br</a>
+</p>
 
+## 01 · Sobre
 
-[![Picpay Badge](https://img.shields.io/badge/-Buy%20Me%20a%20Coffee-21C25E?style=flat-square&logo=picpay&logoColor=white&link=https://picpay.me/malka)](https://picpay.me/malka/)
+<img src="profile/about.svg" alt="Passei os últimos 15 anos construindo backend de pagamentos: PIX, TED e cashback, onde cada centavo precisa fechar. Escrevo Go no dia a dia e mantenho ferramentas abertas para o meu próprio fluxo de trabalho. Hoje o meu foco é crescer para gestão, multiplicando o que sei no time." width="100%">
 
+## 02 · Como decido
 
-[![Website Badge](https://img.shields.io/badge/-Website-8B4513?style=flat-square&logo=xxxxxxx&logoColor=white&link=https://danlemos.com.br/)](https://danlemos.com.br/)
-[![E-mail Badge](https://img.shields.io/badge/-Email-0078D4?style=flat-square&logo=microsoft-outlook&logoColor=white&link=mailto:contato@danlemos.com.br)](mailto:contato@danlemos.com.br)
-[![Linkedin](https://img.shields.io/badge/-username-blue?style=flat-square&logo=Linkedin&logoColor=white&link=https://www.linkedin.com/in/contatolemos)](https://www.linkedin.com/in/contatolemos)
-[![GitHub](https://img.shields.io/github/followers/danielmalka?label=follow&style=social)](https://github.com/danielmalka)
+<img src="profile/decide.svg" alt="Como decido: TODO(malka): título 1. TODO(malka): uma linha sobre a decisão e o link do post. TODO(malka): título 2. TODO(malka): uma linha sobre a decisão e o link do post. TODO(malka): título 3. TODO(malka): uma linha sobre a decisão e o link do post." width="100%">
 
-![](https://komarev.com/ghpvc/?username=danielmalka&color=006bed)
+> TODO(malka): ligar cada cartão ao post ou ADR correspondente (3 links). Os textos ainda não foram definidos.
 
-### Minhas Skills
+## 03 · Liderança
 
-**Aplicações e dados**
+<img src="profile/leadership.svg" alt="Liderança: TODO(malka): o que você multiplica no time (1). TODO(malka): o que você multiplica no time (2). TODO(malka): o que você multiplica no time (3)." width="100%">
 
-![PHP](https://img.shields.io/badge/-PHP-333333?style=flat&logo=PHP&logoColor=00599C)
-![Go](https://img.shields.io/badge/-Go-333333?style=flat&logo=go&logoColor=007396)
-![JavaScript](https://img.shields.io/badge/-JavaScript-333333?style=flat&logo=javascript)
-![Typescript](https://img.shields.io/badge/-Typescript-333333?style=flat&logo=typescript)
-![Python](https://img.shields.io/badge/-Python-333333?style=flat&logo=python&logoColor=1572B6)
-![Flutter](https://img.shields.io/badge/-Flutter-333333?style=flat&logo=Flutter)
-![React](https://img.shields.io/badge/-React-333333?style=flat&logo=react)
-![React Native](https://img.shields.io/badge/-React%20Native-333333?style=flat&logo=react)
-![MySQL](https://img.shields.io/badge/-MySQL-333333?style=flat&logo=mysql)
-![Postgres](https://img.shields.io/badge/PostgreSQL-333333?style=flat&logo=postgresql)
-![Mongo](https://img.shields.io/badge/MongoDB-333333?style=flat&logo=mongodb)
+## 04 · Open source
 
-**Inteligência Artificial**
+<a href="https://github.com/danielmalka/dev-harness"><img src="profile/opensource-devharness.svg" alt="dev-harness. Agentes de código sem trilho produzem mudanças difíceis de revisar. O dev-harness organiza o trabalho em papéis (planejar, construir, verificar, revisar) e só deixa uma fatia seguir com evidência de que foi testada. Uso: /dh:auto # planeja, constrói, verifica e revisa uma fatia" width="100%"></a>
 
-![ChatGPT](https://img.shields.io/badge/-ChatGPT-333333?style=flat&logo=openai&logoColor=74AA9C)
-![Claude](https://img.shields.io/badge/-Claude-333333?style=flat&logo=claude&logoColor=D97757)
-![Gemini](https://img.shields.io/badge/-Gemini-333333?style=flat&logo=googlegemini&logoColor=8E75B2)
-![DeepSeek](https://img.shields.io/badge/-DeepSeek-333333?style=flat&logo=deepseek&logoColor=4D6BFF)
-![Grok](https://img.shields.io/badge/-Grok-333333?style=flat&logo=grok&logoColor=FFFFFF)
+<a href="https://github.com/danielmalka/agendador-go"><img src="profile/opensource-agendador.svg" alt="agendador-go. TODO(malka): descrever o agendador-go em uma frase (o repositório não tem descrição no GitHub)." width="100%"></a>
 
-**Utilidades**
+## 05 · Escrevendo
 
-![Postman](https://img.shields.io/badge/-Postman-333333?style=flat&logo=postman)
-![Selenium](https://img.shields.io/badge/-Selenium-333333?style=flat&logo=selenium)
+Últimos posts de [danlemos.com.br](https://danlemos.com.br/):
 
-**DevOps**
+<!-- POSTS:START -->
+- [O revisor da Alibaba aponta menos e acerta mais](https://danlemos.com.br/blog/open-code-review-alibaba)
+- [Padrão 8: Rate Limiting](https://danlemos.com.br/blog/rate-limiting)
+- [Padrão 7: Multi-step Processes](https://danlemos.com.br/blog/multi-step-processes)
+- [Padrão 6: Contention](https://danlemos.com.br/blog/contention)
+- [Padrão 5: Large Files](https://danlemos.com.br/blog/large-files)
+<!-- POSTS:END -->
 
-![Git](https://img.shields.io/badge/-Git-333333?style=flat&logo=git)
-![GitHub](https://img.shields.io/badge/-GitHub-333333?style=flat&logo=github)
-![Bitbucket](https://img.shields.io/badge/-Bitbucket-333333?style=flat&logo=bitbucket)
-![Docker](https://img.shields.io/badge/-Docker-333333?style=flat&logo=docker)
-![Kubernetes](https://img.shields.io/badge/-Kubernetes-333333?style=flat&logo=kubernetes&logoColor=326CE5)
+## 06 · Stack
 
-**Ferramentas de desenvolvimento**
+<img src="profile/stack.svg" alt="Stack: Go, PHP, Postgres, Docker, Kubernetes">
 
-![Visual Studio Code](https://img.shields.io/badge/-Visual%20Studio%20Code-333333?style=flat&logo=vscode&logoColor=007ACC)
-![Antigravity](https://img.shields.io/badge/-Antigravity-333333?style=flat&logo=antigravity&logoColor=2C2255)
-![Cursor](https://img.shields.io/badge/-Cursor-333333?style=flat&logo=cursor&logoColor=2C2255)
-![Jira](https://img.shields.io/badge/-Jira-333333?style=flat&logo=jira&logoColor=007ACC)
-![Figma](https://img.shields.io/badge/-Figma-333333?style=flat&logo=figma&logoColor=007ACC)
-![Canva](https://img.shields.io/badge/-Canva-333333?style=flat&logo=canva&logoColor=00C4CC)
-      
+## 07 · Atividade
+
+<img src="profile/heatmap.svg" alt="Calendário de contribuições do último ano" width="100%">
+
+## 08 · Fale comigo
+
+<img src="profile/contact.svg" alt="Fale comigo: Gestão / EM (Conversar sobre liderança de engenharia (LinkedIn).). Mentoria (Carreira e backend em Go (e-mail).). Palestras (Convites para eventos e comunidades (e-mail).)." width="100%">
+
+- **Gestão / EM:** [LinkedIn](https://www.linkedin.com/in/contatolemos)
+- **Mentoria:** [e-mail](mailto:contato@danlemos.com.br?subject=Mentoria)
+- **Palestras:** [e-mail](mailto:contato@danlemos.com.br?subject=Palestras)

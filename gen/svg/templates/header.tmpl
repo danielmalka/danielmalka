@@ -1,0 +1,13 @@
+{{define "header"}}{{template "open" .}}<defs>
+<radialGradient id="rp" cx=".1" cy=".1" r=".7"><stop offset="0" stop-color="{{.C.Primary}}" stop-opacity=".45"/><stop offset="1" stop-color="{{.C.Primary}}" stop-opacity="0"/></radialGradient>
+<radialGradient id="ra" cx=".95" cy=".95" r=".6"><stop offset="0" stop-color="{{.C.Accent}}" stop-opacity=".30"/><stop offset="1" stop-color="{{.C.Accent}}" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="{{.W}}" height="{{.H}}" rx="{{.C.RadiusCard}}" fill="{{.C.Void}}"/>
+<rect width="{{.W}}" height="{{.H}}" rx="{{.C.RadiusCard}}" fill="url(#rp)"/>
+<rect width="{{.W}}" height="{{.H}}" rx="{{.C.RadiusCard}}" fill="url(#ra)"/>
+<g stroke="{{.C.Primary}}" stroke-opacity=".28" stroke-width="1">{{range .Links}}<line x1="{{.X1}}" y1="{{.Y1}}" x2="{{.X2}}" y2="{{.Y2}}"/>{{end}}</g>
+<g fill="{{.C.Accent}}">{{range .Stars}}<circle cx="{{.X}}" cy="{{.Y}}" r="{{.R}}" fill-opacity="{{.Op}}"/>{{end}}</g>
+<text x="64" y="150" class="t" font-size="38" fill="{{.C.Text}}">{{esc .Title}}</text>
+<text x="64" y="196" class="b" font-size="22" fill="{{.C.Muted}}">{{esc .Tagline}}</text>
+<rect x="64" y="226" width="96" height="4" rx="2" fill="url(#g)"/>
+{{template "close"}}{{end}}

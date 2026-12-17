@@ -1,0 +1,4 @@
+{{define "stack"}}{{template "open" .}}
+{{range .Chips}}<rect x="{{.X}}" y="20" width="{{.W}}" height="48" rx="{{$.C.RadiusChip}}" fill="{{$.C.VoidSoft}}" stroke="{{$.C.BorderHex}}" stroke-opacity="{{$.C.BorderAlpha}}"/>
+<text x="{{add .X 18}}" y="50" class="b" font-size="18" fill="{{$.C.Text}}">{{esc .Text}}</text>
+{{end}}{{template "close"}}{{end}}

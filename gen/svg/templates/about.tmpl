@@ -1,0 +1,4 @@
+{{define "about"}}{{template "open" .}}{{template "card" .}}
+<rect x="0" y="0" width="4" height="{{.H}}" rx="2" fill="url(#g)"/>
+{{range .Lines}}<text x="48" y="{{.Y}}" class="b" font-size="20" fill="{{$.C.Text}}">{{esc .Text}}</text>
+{{end}}{{template "close"}}{{end}}
