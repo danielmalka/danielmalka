@@ -55,11 +55,11 @@ Sou o criador e dono do [CateAqui](https://cateaqui.com.br), site de ofertas da 
 Escrevo sobre arquitetura, liderança e IA aplicada. Os cinco textos mais recentes:
 
 <!-- POSTS:START -->
+- [A mesma frase muda de peso quando você troca de cadeira](https://danlemos.com.br/blog/comunicacao-nas-tres-cadeiras): Atuei como dev, manager e especialista nos últimos anos. Veja o que muda na comunicação em cada cadeira, que hábito quebra na troca e quando falar menos.
 - [O revisor da Alibaba aponta menos e acerta mais](https://danlemos.com.br/blog/open-code-review-alibaba): A Alibaba abriu o revisor de código que usa pipeline determinístico mais agente. No benchmark da própria empresa: 33,9% de precisão contra 7,2% do Claude Code.
 - [Padrão 8: Rate Limiting](https://danlemos.com.br/blog/rate-limiting): Token bucket, sliding window e estado compartilhado no Redis: como limitar requisições de verdade, sem o limiter de mentira que cada réplica conta sozinha.
 - [Padrão 7: Multi-step Processes](https://danlemos.com.br/blog/multi-step-processes): Cobrou o cliente e o passo seguinte falhou? Saga e workflow engines para coordenar processos distribuídos que precisam desfazer o que já foi feito, na ordem…
 - [Padrão 6: Contention](https://danlemos.com.br/blog/contention): Quando dois clientes compram o mesmo último ingresso: pessimistic locking, optimistic concurrency e reservas para fechar a fresta entre ler e gravar, sem vender…
-- [Padrão 5: Large Files](https://danlemos.com.br/blog/large-files): Presigned URLs, multipart upload e CDN: como mover gigabytes sem transformar seus servidores em intermediários caros e frágeis de bytes.
 <!-- POSTS:END -->
 
 Todos os textos em [danlemos.com.br/blog/postagens](https://danlemos.com.br/blog/postagens)
