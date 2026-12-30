@@ -16,7 +16,7 @@ const okBody = `{"data":{
   {"contributionDays":[{"date":"2026-12-13","contributionCount":0,"contributionLevel":"NONE","weekday":0},
                        {"date":"2026-12-14","contributionCount":3,"contributionLevel":"FOURTH_QUARTILE","weekday":1}]}]}}},
  "dh":{"latestRelease":{"tagName":"v1.6.0","publishedAt":"2026-12-10T12:00:00Z"}},
- "ag":{"description":"","primaryLanguage":{"name":"Go"}}}}`
+ "palco":{"latestRelease":{"tagName":"v1.0.0","publishedAt":"2026-12-30T03:43:38Z"}}}}`
 
 func TestFetch(t *testing.T) {
 	var gotAuth string
@@ -41,7 +41,7 @@ func TestFetch(t *testing.T) {
 	if p.Total != 3 || len(p.Weeks) != 1 || len(p.Weeks[0]) != 2 || p.Weeks[0][1].Level != "FOURTH_QUARTILE" {
 		t.Errorf("calendar: %+v", p)
 	}
-	if p.ReleaseTag != "v1.6.0" || p.ReleaseDate != "2026-12-10" || p.AgendadorDes != "" || p.AgendadorLng != "Go" {
+	if p.DevHarness != (Release{"v1.6.0", "2026-12-10"}) || p.Palco != (Release{"v1.0.0", "2026-12-30"}) {
 		t.Errorf("repos: %+v", p)
 	}
 }

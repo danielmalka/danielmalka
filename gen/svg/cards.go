@@ -1,5 +1,7 @@
 package svg
 
+import "github.com/danielmalka/danielmalka/gen/github"
+
 const width = 1200
 
 // Header renders the 1200x300 banner.
@@ -40,42 +42,34 @@ func Header(c Content) ([]byte, error) {
 	}{newBase(width, 300, c.Header.Title+". "+c.Header.Tagline), c.Header.Title, c.Header.Tagline, stars, links})
 }
 
-// DevHarness renders the featured project card.
-func DevHarness(c Content, releaseTag, releaseDate string) ([]byte, error) {
-	ls := lines(c.DevHarness.Problem, 108, 48, 116, 30)
+// DevHarness renders the dev-harness card.
+func DevHarness(c Content, rel github.Release) ([]byte, error) {
+	return project("dev-harness", c.DevHarness, rel)
+}
+
+// Palco renders the Palco card.
+func Palco(c Content, rel github.Release) ([]byte, error) {
+	return project("Palco", c.Palco, rel)
+}
+
+// project renders a featured project card.
+func project(name string, p Project, rel github.Release) ([]byte, error) {
+	ls := lines(p.Problem, 108, 48, 116, 30)
 	release := ""
-	if releaseTag != "" {
-		release = releaseTag + " · " + releaseDate
+	if rel.Tag != "" {
+		release = rel.Tag + " · " + rel.Date
 	}
 	codeY := 116 + (len(ls)-1)*30 + 30
 	cw := chipWidth(release, 20, 62)
-	alt := "dev-harness. " + c.DevHarness.Problem + " Uso: " + c.DevHarness.Usage
+	alt := name + ". " + p.Problem + " Uso: " + p.Usage
 	if release != "" {
 		alt += " Último release: " + release
 	}
-	return render("devharness", struct {
+	return render("project", struct {
 		Base
-		Release, Usage string
-		ChipX, ChipW   int
-		Lines          []Line
-		CodeY          int
-	}{newBase(width, codeY+48+36, alt), release, c.DevHarness.Usage, width - 48 - cw, cw, ls, codeY})
-}
-
-// Agendador renders the smaller project card. GitHub's description wins;
-// the content.yaml text is the fallback and may be a TODO placeholder.
-func Agendador(c Content, ghDesc, lang string) ([]byte, error) {
-	desc := ghDesc
-	if desc == "" {
-		desc = c.Agendador.Description
-	}
-	cw := chipWidth(lang, 20, 62)
-	ls := lines(desc, 108, 48, 108, 28)
-	return render("agendador", struct {
-		Base
-		Lang         string
-		Placeholder  bool
-		ChipX, ChipW int
-		Lines        []Line
-	}{newBase(width, 108+(len(ls)-1)*28+40, "agendador-go. "+desc), lang, IsPlaceholder(desc), width - 48 - cw, cw, ls})
+		Name, Release, Usage string
+		ChipX, ChipW         int
+		Lines                []Line
+		CodeY                int
+	}{newBase(width, codeY+48+36, alt), name, release, p.Usage, width - 48 - cw, cw, ls, codeY})
 }

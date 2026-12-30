@@ -40,15 +40,19 @@ type Lang struct {
 // topLangs is how many languages the langs card shows.
 const topLangs = 5
 
+// Release is the latest release of a featured repository; zero when it has none.
+type Release struct {
+	Tag  string
+	Date string // YYYY-MM-DD, as published
+}
+
 // Profile is everything the generator needs from the API.
 type Profile struct {
-	Total        int
-	Langs        []Lang // top languages across public repos, by bytes
-	Weeks        [][]Day
-	ReleaseTag   string
-	ReleaseDate  string // YYYY-MM-DD, as published
-	AgendadorDes string
-	AgendadorLng string
+	Total      int
+	Langs      []Lang // top languages across public repos, by bytes
+	Weeks      [][]Day
+	DevHarness Release
+	Palco      Release
 }
 
 // repositories(first:100) is enough for this profile; shortcut: no pagination, add it past 100 public repos.
@@ -59,8 +63,26 @@ const query = `query($login:String!,$from:DateTime!,$to:DateTime!){
     contributionsCollection(from:$from,to:$to){contributionCalendar{
     totalContributions weeks{contributionDays{date contributionCount contributionLevel weekday}}}}}
   dh:repository(owner:$login,name:"dev-harness"){latestRelease{tagName publishedAt}}
-  ag:repository(owner:$login,name:"agendador-go"){description primaryLanguage{name}}
+  palco:repository(owner:$login,name:"palco"){latestRelease{tagName publishedAt}}
 }`
+
+type featured struct {
+	Rel *struct {
+		Tag string `json:"tagName"`
+		At  string `json:"publishedAt"`
+	} `json:"latestRelease"`
+}
+
+func (f *featured) release() (r Release) {
+	if f == nil || f.Rel == nil {
+		return r
+	}
+	r.Tag = f.Rel.Tag
+	if len(f.Rel.At) >= 10 {
+		r.Date = f.Rel.At[:10]
+	}
+	return r
+}
 
 type response struct {
 	Data struct {
@@ -86,18 +108,8 @@ type response struct {
 				} `json:"contributionCalendar"`
 			} `json:"contributionsCollection"`
 		} `json:"user"`
-		DH *struct {
-			Rel *struct {
-				Tag string `json:"tagName"`
-				At  string `json:"publishedAt"`
-			} `json:"latestRelease"`
-		} `json:"dh"`
-		AG *struct {
-			Desc string `json:"description"`
-			Lang *struct {
-				Name string `json:"name"`
-			} `json:"primaryLanguage"`
-		} `json:"ag"`
+		DH    *featured `json:"dh"`
+		Palco *featured `json:"palco"`
 	} `json:"data"`
 	Errors []struct {
 		Message string `json:"message"`
@@ -173,18 +185,7 @@ func (c *Client) Fetch(ctx context.Context, login string, from, to time.Time) (*
 	if len(p.Langs) > topLangs {
 		p.Langs = p.Langs[:topLangs]
 	}
-	if dh := r.Data.DH; dh != nil && dh.Rel != nil {
-		p.ReleaseTag = dh.Rel.Tag
-		if len(dh.Rel.At) >= 10 {
-			p.ReleaseDate = dh.Rel.At[:10]
-		}
-	}
-	if ag := r.Data.AG; ag != nil {
-		p.AgendadorDes = ag.Desc
-		if ag.Lang != nil {
-			p.AgendadorLng = ag.Lang.Name
-		}
-	}
+	p.DevHarness, p.Palco = r.Data.DH.release(), r.Data.Palco.release()
 	return p, nil
 }
 
