@@ -42,7 +42,7 @@ Mantenho ferramentas abertas porque elas nascem do meu próprio fluxo de trabalh
 
 <img src="profile/palco-tela-dividida.png" alt="Tela do Palco dividida, com duas sessões de agente lado a lado" width="100%">
 
-- Um card por sessão, com estado, modelo, contexto e tarefas.
+- Um card por sessão, com o estado, o modelo, o contexto e as tarefas que a CLI informa.
 - Claude Code, Codex, OpenCode, Pi, Antigravity ou um shell.
 - Binário único em Go para Linux e WSL, licença MIT.
 
