@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 )
@@ -15,7 +16,7 @@ const apiBody = `{"data":{"user":{"contributionsCollection":{"contributionCalend
  {"contributionDays":[{"date":"2026-12-13","contributionCount":0,"contributionLevel":"NONE","weekday":0},
   {"date":"2026-12-14","contributionCount":2,"contributionLevel":"SECOND_QUARTILE","weekday":1}]}]}}},
  "dh":{"latestRelease":{"tagName":"v1.6.0","publishedAt":"2026-12-10T12:00:00Z"}},
- "ag":{"description":"","primaryLanguage":{"name":"Go"}}}}`
+ "palco":{"latestRelease":{"tagName":"v1.0.0","publishedAt":"2026-12-30T03:43:38Z"}}}}`
 
 func opts(t *testing.T, only, api string) options {
 	t.Helper()
@@ -55,6 +56,14 @@ func TestIdempotent(t *testing.T) {
 	if len(ra) != 4 {
 		t.Fatalf("want 4 svgs, got %d", len(ra))
 	}
+	for _, f := range []string{"opensource-devharness.svg", "opensource-palco.svg"} {
+		if ra[f] == "" {
+			t.Errorf("%s missing", f)
+		}
+	}
+	if !strings.Contains(ra["opensource-palco.svg"], "v1.0.0 · 2026-12-30") {
+		t.Error("palco card lacks the release chip")
+	}
 	for name, v := range ra {
 		if rb[name] != v {
 			t.Errorf("%s differs between runs", name)
@@ -67,7 +76,7 @@ const statsAPIBody = `{"data":{"user":{
  "contributionsCollection":{"contributionCalendar":{"totalContributions":2,"weeks":[
  {"contributionDays":[{"date":"2026-12-13","contributionCount":0,"contributionLevel":"NONE","weekday":0},
   {"date":"2026-12-14","contributionCount":2,"contributionLevel":"SECOND_QUARTILE","weekday":1}]}]}}},
- "dh":null,"ag":null}}`
+ "dh":null,"palco":null}}`
 
 func TestNewCardsIdempotent(t *testing.T) {
 	t.Setenv("GITHUB_TOKEN", "test-token")
@@ -123,6 +132,9 @@ func TestFailureKeepsPreviousSVG(t *testing.T) {
 		}
 		if _, err := os.Stat(filepath.Join(o.out, "opensource-devharness.svg")); err == nil {
 			t.Error("opensource SVG written despite failure")
+		}
+		if _, err := os.Stat(filepath.Join(o.out, "opensource-palco.svg")); err == nil {
+			t.Error("palco SVG written despite failure")
 		}
 	}
 }

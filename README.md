@@ -28,7 +28,7 @@ Engenheiro de software há 15 anos, a maior parte em sistemas de missão crític
 
 ### <img src="profile/title-opensource.svg" alt="04 / Open source" width="100%">
 
-Mantenho ferramentas abertas porque elas nascem do meu próprio fluxo de trabalho com agentes e jobs.
+Mantenho ferramentas abertas porque elas nascem do meu próprio fluxo de trabalho com agentes.
 
 <a href="https://github.com/danielmalka/dev-harness"><img src="profile/opensource-devharness.svg" alt="dev-harness. Kit de desenvolvimento assistido por IA para o Claude Code: coordenador, agentes especialistas, skills e fluxo de PRD e tickets, com gates de revisão e um painel local. Cada fatia só avança com evidência de que foi verificada." width="100%"></a>
 
@@ -38,13 +38,15 @@ Mantenho ferramentas abertas porque elas nascem do meu próprio fluxo de trabalh
 
 [Repositório](https://github.com/danielmalka/dev-harness) · [Releases](https://github.com/danielmalka/dev-harness/releases) · [Tutorial](https://github.com/danielmalka/dev-harness/blob/main/docs/tutorial.html) · [Changelog](https://github.com/danielmalka/dev-harness/blob/main/CHANGELOG.md)
 
-<a href="https://github.com/danielmalka/agendador-go"><img src="profile/opensource-agendador.svg" alt="agendador-go. Agendador de tarefas em Go: um binário, jobs em YAML com cron, sem shell e sem banco, com API e tela locais." width="100%"></a>
+<a href="https://github.com/danielmalka/palco"><img src="profile/opensource-palco.svg" alt="Palco. Um terminal para conduzir várias sessões de CLIs de agente numa janela só. As sessões continuam vivas quando a janela fecha, e ele mostra o que cada agente quer rodar antes de você aprovar." width="100%"></a>
 
-- Um binário em Go, sem banco: lê jobs de um YAML e roda cada um no seu cron, sem passar por shell.
-- Cada job roda em seu próprio grupo de processos, com timeout, e pula o disparo se a execução anterior ainda não terminou.
-- API HTTP e tela web locais (`127.0.0.1:8899`) para criar jobs, pausar e ver execuções e logs.
+<img src="profile/palco-tela-dividida.png" alt="Tela do Palco dividida, com duas sessões de agente lado a lado" width="100%">
 
-[Repositório](https://github.com/danielmalka/agendador-go)
+- Um card por sessão, com estado, modelo, contexto e tarefas.
+- Claude Code, Codex, OpenCode, Pi, Antigravity ou um shell.
+- Binário único em Go para Linux e WSL, licença MIT.
+
+[Repositório](https://github.com/danielmalka/palco) · [Release](https://github.com/danielmalka/palco/releases/latest) · [Como contribuir](https://github.com/danielmalka/palco/blob/main/CONTRIBUTING.md)
 
 ### <img src="profile/title-projeto.svg" alt="05 / Projeto próprio" width="100%">
 

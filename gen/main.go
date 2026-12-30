@@ -162,17 +162,17 @@ func buildCard(name string, c svg.Content, profile func() (*github.Profile, erro
 		if err != nil {
 			return nil, err
 		}
-		dh, err := svg.DevHarness(c, p.ReleaseTag, p.ReleaseDate)
+		dh, err := svg.DevHarness(c, p.DevHarness)
 		if err != nil {
 			return nil, err
 		}
-		ag, err := svg.Agendador(c, p.AgendadorDes, p.AgendadorLng)
+		pl, err := svg.Palco(c, p.Palco)
 		if err != nil {
 			return nil, err
 		}
 		return map[string][]byte{
 			filepath.Join(o.out, "opensource-devharness.svg"): dh,
-			filepath.Join(o.out, "opensource-agendador.svg"):  ag,
+			filepath.Join(o.out, "opensource-palco.svg"):      pl,
 		}, nil
 	case "posts":
 		posts, err := feed.Fetch(context.Background(), o.feedURL, 5)

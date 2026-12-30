@@ -49,17 +49,16 @@ func fixtureCards(t *testing.T) map[string]func() ([]byte, error) {
 		t.Fatal(err)
 	}
 	return map[string]func() ([]byte, error){
-		"header":           func() ([]byte, error) { return Header(c) },
-		"devharness":       func() ([]byte, error) { return DevHarness(c, "v1.6.0", "2026-12-10") },
-		"agendador":        func() ([]byte, error) { return Agendador(c, "", "Go") },
-		"agendador-nolang": func() ([]byte, error) { return Agendador(c, "", "") },
-		"heatmap":          func() ([]byte, error) { return Heatmap(fixtureWeeks(), 1234) },
-		"heatmap-3d":       func() ([]byte, error) { return Heatmap3D(fixtureWeeks(), 1234) },
-		"langs":            func() ([]byte, error) { return Langs(fixtureLangs) },
-		"title-sobre":      func() ([]byte, error) { return Title(Sections[0]) },
-		"title-contato":    func() ([]byte, error) { return Title(Sections[8]) },
-		"btn-site":         func() ([]byte, error) { return Buttons[1].Render() },
-		"btn-curriculo":    func() ([]byte, error) { return Buttons[3].Render() },
+		"header":        func() ([]byte, error) { return Header(c) },
+		"devharness":    func() ([]byte, error) { return DevHarness(c, github.Release{Tag: "v1.6.0", Date: "2026-12-10"}) },
+		"palco":         func() ([]byte, error) { return Palco(c, github.Release{Tag: "v1.0.0", Date: "2026-12-30"}) },
+		"heatmap":       func() ([]byte, error) { return Heatmap(fixtureWeeks(), 1234) },
+		"heatmap-3d":    func() ([]byte, error) { return Heatmap3D(fixtureWeeks(), 1234) },
+		"langs":         func() ([]byte, error) { return Langs(fixtureLangs) },
+		"title-sobre":   func() ([]byte, error) { return Title(Sections[0]) },
+		"title-contato": func() ([]byte, error) { return Title(Sections[8]) },
+		"btn-site":      func() ([]byte, error) { return Buttons[1].Render() },
+		"btn-curriculo": func() ([]byte, error) { return Buttons[3].Render() },
 	}
 }
 

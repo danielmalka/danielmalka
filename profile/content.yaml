@@ -13,8 +13,11 @@ devharness:
     com evidência de que foi verificada.
   usage: "/dh:auto  # planeja, constrói, verifica e revisa uma fatia"
 
-agendador:
-  description: "Agendador de tarefas em Go: um binário, jobs em YAML com cron, sem shell e sem banco, com API e tela locais."
+palco:
+  problem: >-
+    Um terminal para conduzir várias sessões de CLIs de agente numa janela só. As sessões continuam
+    vivas quando a janela fecha, e ele mostra o que cada agente quer rodar antes de você aprovar.
+  usage: "palco -- claude"
 
 # Left out on purpose, pending the owner's answer: PicPay "Buy me a coffee" badge
 #   (https://picpay.me/malka). It does not fit an engineering-management audience.

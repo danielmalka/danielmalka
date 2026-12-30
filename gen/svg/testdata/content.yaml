@@ -12,6 +12,8 @@ devharness:
     com evidência de que foi testada.
   usage: "/dh:auto  # planeja, constrói, verifica e revisa uma fatia"
 
-agendador:
-  # GitHub has no description for agendador-go; replace this when the owner answers.
-  description: "TODO(malka): descrever o agendador-go em uma frase (o repositório não tem descrição no GitHub)."
+palco:
+  problem: >-
+    Um terminal para conduzir várias sessões de CLIs de agente numa janela só. As sessões continuam
+    vivas quando a janela fecha, e ele mostra o que cada agente quer rodar antes de você aprovar.
+  usage: "palco -- claude"
